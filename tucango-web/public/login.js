@@ -389,14 +389,20 @@
           }
           return "";
         case "reg-est-carrera":
-          if (!valor) return "Selecciona tu programa académico.";
+          if (!valor) return "Escribe o selecciona tu programa académico.";
+          if (programasValidosSet.size > 0 && !programasValidosSet.has(valor)) {
+            return "Selecciona un programa oficial de la lista desplegable.";
+          }
           return "";
         case "reg-est-barrio":
-          if (!valor) return "Selecciona tu barrio o sector.";
+          if (!valor) return "Escribe o selecciona tu barrio o sector.";
+          if (barriosValidosSet.size > 0 && !barriosValidosSet.has(valor)) {
+            return "Selecciona un barrio oficial de Florencia de la lista.";
+          }
           return "";
         case "reg-est-password":
           if (!valor) return "La contraseña es obligatoria.";
-          if (valor.length < 10) return "La contraseña debe tener al menos 10 caracteres.";
+          if (valor.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
           if (!/[A-Z]/.test(valor) || !/[a-z]/.test(valor) || !/\d/.test(valor)) {
             return "Incluye al menos una mayúscula, una minúscula y un número.";
           }
@@ -433,41 +439,166 @@
       return !mensaje;
     }
 
-    let usuarioEstudianteManual = false;
+    const PROGRAMAS_POR_FACULTAD = [
+      { grupo: "Ciencias Agropecuarias", items: ["Medicina Veterinaria y Zootecnia"] },
+      { grupo: "Ciencias Básicas", items: ["Biología", "Química"] },
+      {
+        grupo: "Ciencias Contables, Económicas y Administrativas",
+        items: ["Administración de Empresas", "Contaduría Pública"]
+      },
+      {
+        grupo: "Ciencias de la Educación",
+        items: [
+          "Licenciatura en Ciencias Sociales",
+          "Licenciatura en Educación Artística",
+          "Licenciatura en Educación Física, Deportes y Recreación",
+          "Licenciatura en Lenguas Extranjeras con Énfasis en Inglés",
+          "Licenciatura en Literatura y Lengua Castellana",
+          "Licenciatura en Matemáticas"
+        ]
+      },
+      { grupo: "Derecho", items: ["Derecho (Caquetá)", "Derecho (Guaviare)"] },
+      {
+        grupo: "Ingeniería",
+        items: [
+          "Ingeniería Agroecológica (Caquetá)",
+          "Ingeniería Agroecológica (Guaviare)",
+          "Ingeniería Agroecológica (Putumayo)",
+          "Ingeniería de Sistemas",
+          "Ingeniería de Alimentos"
+        ]
+      },
+      { grupo: "Ciencias de la Salud", items: ["Enfermería", "Psicología"] },
+      {
+        grupo: "Educación a Distancia",
+        items: [
+          "Tecnología en Criminalística",
+          "Administración Financiera",
+          "Licenciatura en Educación Infantil",
+          "Mercadeo"
+        ]
+      }
+    ];
+
+    const programasValidosSet = new Set(PROGRAMAS_POR_FACULTAD.flatMap((g) => g.items));
+    const barriosValidosSet = new Set();
+
+    function normalizarBusqueda(txt) {
+      return String(txt || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function montarComboboxBuscable(inputEl, listEl, grupos, validSet) {
+      if (!inputEl || !listEl) return;
+
+      function renderLista(filtro) {
+        const q = normalizarBusqueda(filtro);
+        listEl.innerHTML = "";
+        let total = 0;
+
+        for (const g of grupos) {
+          const matches = q
+            ? g.items.filter(
+                (item) =>
+                  normalizarBusqueda(item).includes(q) ||
+                  normalizarBusqueda(g.grupo).includes(q)
+              )
+            : g.items;
+          if (matches.length === 0) continue;
+
+          const header = document.createElement("div");
+          header.className = "tg-combo-group";
+          header.textContent = g.grupo;
+          listEl.appendChild(header);
+
+          for (const item of matches) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tg-combo-option";
+            btn.setAttribute("role", "option");
+            btn.textContent = item;
+            if (inputEl.value === item) btn.classList.add("active");
+            btn.addEventListener("mousedown", (ev) => {
+              ev.preventDefault();
+              inputEl.value = item;
+              inputEl.dataset.dirty = "true";
+              cerrar();
+              aplicarEstadoEstudiante(inputEl, true);
+            });
+            listEl.appendChild(btn);
+            total++;
+          }
+        }
+
+        if (total === 0) {
+          const empty = document.createElement("div");
+          empty.className = "tg-combo-empty";
+          empty.textContent = "No se encontraron coincidencias.";
+          listEl.appendChild(empty);
+        }
+      }
+
+      function abrir() {
+        renderLista(validSet.has(inputEl.value) ? "" : inputEl.value);
+        listEl.classList.remove("hidden");
+        inputEl.setAttribute("aria-expanded", "true");
+      }
+
+      function cerrar() {
+        listEl.classList.add("hidden");
+        inputEl.setAttribute("aria-expanded", "false");
+      }
+
+      inputEl.addEventListener("focus", abrir);
+      inputEl.addEventListener("click", abrir);
+      inputEl.addEventListener("input", () => {
+        renderLista(inputEl.value);
+        listEl.classList.remove("hidden");
+        inputEl.setAttribute("aria-expanded", "true");
+      });
+      inputEl.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          cerrar();
+        } else if (ev.key === "Enter" && !listEl.classList.contains("hidden")) {
+          const firstOpt = listEl.querySelector(".tg-combo-option");
+          if (firstOpt) {
+            ev.preventDefault();
+            inputEl.value = firstOpt.textContent || "";
+            inputEl.dataset.dirty = "true";
+            cerrar();
+            aplicarEstadoEstudiante(inputEl, true);
+          }
+        }
+      });
+      inputEl.addEventListener("blur", () => {
+        setTimeout(() => {
+          cerrar();
+          aplicarEstadoEstudiante(inputEl, true);
+        }, 140);
+      });
+    }
 
     async function cargarBarriosFlorencia() {
-      const select = els.regEstBarrio;
-      if (!select || select.dataset.cargado === "true") return;
+      const input = els.regEstBarrio;
+      const listEl = document.getElementById("reg-est-barrio-list");
+      if (!input || !listEl || input.dataset.cargado === "true") return;
       try {
         const data = await fetch("/api/catalogos/barrios", { cache: "no-store" }).then((r) => r.json());
         const comunas = data.comunas || [];
         if (comunas.length === 0) return;
 
-        select.innerHTML = "";
-        const placeholder = document.createElement("option");
-        placeholder.value = "";
-        placeholder.textContent = "Selecciona tu barrio";
-        select.appendChild(placeholder);
-
-        for (const grupo of comunas) {
-          const optgroup = document.createElement("optgroup");
-          optgroup.label = grupo.comuna;
-          for (const barrio of grupo.barrios) {
-            const opcion = document.createElement("option");
-            opcion.value = barrio;
-            opcion.textContent = barrio;
-            optgroup.appendChild(opcion);
-          }
-          select.appendChild(optgroup);
+        const grupos = comunas.map((g) => ({ grupo: g.comuna, items: g.barrios || [] }));
+        barriosValidosSet.clear();
+        for (const g of grupos) {
+          for (const b of g.items) barriosValidosSet.add(b);
         }
-        select.dataset.cargado = "true";
-        aplicarEstadoEstudiante(select, false);
+        montarComboboxBuscable(input, listEl, grupos, barriosValidosSet);
+        input.dataset.cargado = "true";
       } catch {
-        select.innerHTML = "";
-        const fallo = document.createElement("option");
-        fallo.value = "";
-        fallo.textContent = "No se pudo cargar la lista. Recarga la página.";
-        select.appendChild(fallo);
+        input.placeholder = "Error cargando barrios. Recarga la página.";
       }
     }
 
@@ -477,21 +608,25 @@
         els.formRegEstudiante.querySelectorAll("input.ios-input-field, select.ios-input-field")
       );
 
+      montarComboboxBuscable(
+        els.regEstCarrera,
+        document.getElementById("reg-est-carrera-list"),
+        PROGRAMAS_POR_FACULTAD,
+        programasValidosSet
+      );
+
       camposEstudiante.forEach((input) => {
         input.addEventListener("input", () => {
           if (input.id === "reg-est-id") input.value = soloDigitos(input.value, 10);
           if (input.id === "reg-est-cod") input.value = soloDigitos(input.value, 12);
           if (input.id === "reg-est-tel") input.value = soloDigitos(input.value, 10);
           if (input.id === "reg-est-nombre") input.value = filtrarNombre(input.value);
-          if (input.id === "reg-est-correo") input.value = input.value.replace(/\s+/g, "").toLowerCase();
-          if (input.id === "reg-est-usuario") {
-            input.value = input.value.toLowerCase().replace(/[^a-z0-9._-]/g, "");
-            usuarioEstudianteManual = input.value.trim().length > 0;
-          }
-
-          if (input.id === "reg-est-correo" && !usuarioEstudianteManual && els.regEstUsuario) {
-            els.regEstUsuario.value = derivarUsuarioDesdeCorreo(input.value);
-            aplicarEstadoEstudiante(els.regEstUsuario, false);
+          if (input.id === "reg-est-correo") {
+            input.value = input.value.replace(/\s+/g, "").toLowerCase();
+            if (els.regEstUsuario) {
+              els.regEstUsuario.value = derivarUsuarioDesdeCorreo(input.value);
+              aplicarEstadoEstudiante(els.regEstUsuario, false);
+            }
           }
 
           if (input.id === "reg-est-password") {
@@ -568,7 +703,6 @@
 
           setBotonBusy(els.btnRegEstSubmit, false, "Crear cuenta de estudiante");
           els.formRegEstudiante.reset();
-          usuarioEstudianteManual = false;
           camposEstudiante.forEach((input) => {
             input.classList.remove("is-valid", "is-invalid");
             input.removeAttribute("aria-invalid");
@@ -621,7 +755,7 @@
       "reg-tucan-nombre": "Ingresa tu nombre completo (mínimo 3 caracteres).",
       "reg-tucan-tel": "Ingresa un celular/WhatsApp colombiano válido de 10 dígitos (ej. 3201234567).",
       "reg-tucan-correo": "Ingresa un correo electrónico personal válido (ej. andres@gmail.com).",
-      "reg-tucan-password": "La contraseña debe tener al menos 10 caracteres.",
+      "reg-tucan-password": "La contraseña debe tener al menos 8 caracteres (mayúscula, minúscula y número).",
       "reg-tucan-password-confirm": "Las contraseñas no coinciden.",
       "reg-tucan-placa": "Formato de placa colombiana inválido (ej. AMZ-77G o AMZ77G).",
       "reg-tucan-marca": "Ingresa la marca de la motocicleta (mínimo 2 caracteres).",
@@ -692,7 +826,7 @@
       if (!bar || !label) return;
 
       let score = 0;
-      if (pass.length >= 10) score++;
+      if (pass.length >= 8) score++;
       if (/[A-Z]/.test(pass) && /[a-z]/.test(pass)) score++;
       if (/[0-9]/.test(pass)) score++;
       if (/[^A-Za-z0-9]/.test(pass)) score++;
@@ -700,7 +834,7 @@
       if (!pass) {
         bar.style.width = "0%";
         label.textContent = "Seguridad: --";
-      } else if (score <= 1 || pass.length < 10) {
+      } else if (score <= 1 || pass.length < 8) {
         bar.style.width = "33%";
         bar.style.backgroundColor = "#E30613";
         label.textContent = "Seguridad: Débil";

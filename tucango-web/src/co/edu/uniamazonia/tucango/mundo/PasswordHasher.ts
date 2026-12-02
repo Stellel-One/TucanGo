@@ -38,16 +38,21 @@ export function validarPoliticaPassword(plain: string): void {
   if (!plain || typeof plain !== "string") {
     throw new PasswordPolicyError("La contraseña es obligatoria.");
   }
-  if (plain.length < 6) {
-    throw new PasswordPolicyError("La contraseña debe tener al menos 6 caracteres.");
+  if (plain.length < 8) {
+    throw new PasswordPolicyError("La contraseña debe tener al menos 8 caracteres.");
   }
   if (plain.length > 128) {
     throw new PasswordPolicyError("La contraseña no puede exceder 128 caracteres.");
   }
   const normalizada = plain.trim().toLowerCase();
-  // Permitir explícitamente contraseñas de testing solicitadas por el usuario
-  if (["admin123", "estudiante123", "motorista123"].includes(normalizada)) {
+  // Permitir explícitamente contraseñas demo configuradas por el equipo
+  if (["admin123", "estudiante123", "tucan123", "motorista123"].includes(normalizada)) {
     return;
+  }
+  if (!/[A-Z]/.test(plain) || !/[a-z]/.test(plain) || !/\d/.test(plain)) {
+    throw new PasswordPolicyError(
+      "La contraseña debe incluir al menos una mayúscula, una minúscula y un número."
+    );
   }
   if (BANNED_PASSWORDS.has(normalizada)) {
     throw new PasswordPolicyError("La contraseña elegida es demasiado común o insegura.");

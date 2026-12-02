@@ -373,7 +373,7 @@ body {
   border-radius: 16px;
   border: 1.5px solid var(--card-border);
   background: var(--input-bg);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .ios-input-row {
@@ -1428,3 +1428,80 @@ select.ios-input-field {
 }
 
 
+
+
+/* ==================== SEARCHABLE COMBOBOX (PROGRAMA Y BARRIO) ==================== */
+.tg-combobox-row {
+  position: relative;
+  overflow: visible !important;
+}
+
+.tg-combobox {
+  position: relative;
+  width: 100%;
+}
+
+.tg-combo-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 107, 54, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(11, 31, 20, 0.18);
+  padding: 6px;
+}
+
+.tg-combo-group {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #047857;
+  padding: 8px 10px 4px;
+  background: #F0FDF4;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+.tg-combo-group:first-child {
+  margin-top: 0;
+}
+
+.tg-combo-option {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #111827;
+  cursor: pointer;
+  display: block;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.tg-combo-option:hover,
+.tg-combo-option.active {
+  background: #ECFDF5;
+  color: #065F46;
+  font-weight: 600;
+}
+
+.tg-combo-empty {
+  padding: 12px 10px;
+  font-size: 12.5px;
+  color: #6B7280;
+  text-align: center;
+}
+
+.input-readonly {
+  background: #F8FAFC !important;
+  color: #475569;
+  cursor: default;
+}

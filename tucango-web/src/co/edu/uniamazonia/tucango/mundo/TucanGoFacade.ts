@@ -684,6 +684,52 @@ export class TucanGoFacade {
 
     const admin = this.construirAdministradorSemilla();
     this._administradores.set(admin.identificacion, admin);
+
+    if (process.env.SEED_DEMO_USERS === "true") {
+      const estPass = process.env.SEED_STUDENT_PASSWORD || "Estudiante123";
+      const estDemo = new Estudiante(
+        "1000000001",
+        "Estudiante Demo",
+        "3100000001",
+        "estudiante@uniamazonia.edu.co",
+        "2026000001",
+        "Ingeniería de Sistemas",
+        hashPasswordSync(estPass),
+        false,
+        "La Vega"
+      );
+      estDemo.usuario = "estudiante";
+      this._estudiantes.set(estDemo.identificacion, estDemo);
+
+      const tucanPass = process.env.SEED_DRIVER_PASSWORD || "Tucan123";
+      const motDemo = new Motorista(
+        "1000000002",
+        "Tucán Demo",
+        "3100000002",
+        "tucan@gmail.com",
+        true,
+        new Coordenada(1.6152, -75.6061),
+        90,
+        hashPasswordSync(tucanPass),
+        false,
+        "ACTIVO",
+        "",
+        "",
+        "",
+        "",
+        true,
+        undefined,
+        new Date(),
+        true,
+        "",
+        "LIC-DEMO-A2"
+      );
+      motDemo.usuario = "tucan";
+      motDemo.registrarMoto(
+        new Moto("TUC-123", "Yamaha", "FZ 2.0", 150, true, true, "SOAT-DEMO-2026")
+      );
+      this._motoristas.set(motDemo.identificacion, motDemo);
+    }
   }
 
   /**
@@ -692,7 +738,7 @@ export class TucanGoFacade {
    * hasta que un administrador la reemplace.
    */
   private hashSinPassword(): string {
-    return hashPasswordSync(randomUUID());
+    return hashPasswordSync(`NoPass-${randomUUID()}`);
   }
 
   /**
@@ -703,22 +749,24 @@ export class TucanGoFacade {
   private construirAdministradorSemilla(): Administrador {
     const passwordDefinida = process.env.SEED_ADMIN_PASSWORD;
     if (process.env.NODE_ENV === "production") {
-      if (!passwordDefinida || passwordDefinida.length < 12) {
+      if (!passwordDefinida || passwordDefinida.length < 8) {
         throw new Error(
-          "FATAL: SEED_ADMIN_PASSWORD es obligatoria en producción y debe tener al menos 12 caracteres."
+          "FATAL: SEED_ADMIN_PASSWORD es obligatoria en producción y debe tener al menos 8 caracteres."
         );
       }
     }
-    const password = passwordDefinida || "admin123";
-    return new Administrador(
+    const password = passwordDefinida || "Admin123";
+    const admin = new Administrador(
       DEFAULT_ADMIN_USER,
       "Bienestar Universitario",
       "3001234567",
       DEFAULT_ADMIN_EMAIL,
       "Coordinación de Movilidad Segura",
       hashPasswordSync(password),
-      !passwordDefinida
+      false
     );
+    admin.usuario = "admin";
+    return admin;
   }
 
   // --- Casos de Uso: Estudiantes y Motoristas ---
@@ -937,6 +985,8 @@ export class TucanGoFacade {
     if (dto.password) {
       motorista.asignarPasswordHash(hashPasswordSync(dto.password));
     }
+    // Regla institucional: el usuario de acceso del Tucán es siempre su cédula
+    motorista.usuario = motorista.identificacion;
     motorista.registrarMoto(moto);
 
     this._motoristas.set(motorista.identificacion, motorista);

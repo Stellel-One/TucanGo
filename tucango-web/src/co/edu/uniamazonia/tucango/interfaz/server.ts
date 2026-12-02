@@ -1300,7 +1300,7 @@ export function crearServidor(
         }>(req);
 
         if (!body.password || body.password.trim().length === 0) {
-          sendJson(res, 422, { error: "La contraseña es obligatoria (mínimo 10 caracteres)." });
+          sendJson(res, 422, { error: "La contraseña es obligatoria (mínimo 8 caracteres)." });
           return;
         }
 
@@ -1376,7 +1376,7 @@ export function crearServidor(
         const correoContacto = (body.correoPersonal || body.correoInstitucional || "").trim();
 
         if (!body.password || body.password.trim().length === 0) {
-          sendJson(res, 422, { error: "La contraseña es obligatoria (mínimo 10 caracteres)." });
+          sendJson(res, 422, { error: "La contraseña es obligatoria (mínimo 8 caracteres)." });
           return;
         }
 

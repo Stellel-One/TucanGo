@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/login.css?v=4.5" />
+  <link rel="stylesheet" href="/login.css?v=4.6" />
 </head>
 <body>
   <!-- F14: Banner de estado de conexión / API offline -->
@@ -340,100 +340,77 @@
                 <span id="reg-est-correo-error" class="field-error-msg" aria-live="polite"></span>
               </div>
               <div class="ios-input-row">
-                <label for="reg-est-usuario" class="ios-input-label">Usuario de acceso</label>
+                <label for="reg-est-usuario" class="ios-input-label">Usuario de acceso (automático)</label>
                 <input
                   id="reg-est-usuario"
                   type="text"
+                  readonly
                   autocapitalize="none"
                   spellcheck="false"
                   autocomplete="username"
                   minlength="3"
                   maxlength="30"
                   pattern="[a-z0-9][a-z0-9._-]{2,29}"
-                  class="ios-input-field"
+                  class="ios-input-field input-readonly"
                   aria-describedby="reg-est-usuario-hint reg-est-usuario-error"
                   required
-                  placeholder="Ej. j.ferrer"
+                  placeholder="Se llena automáticamente desde tu correo"
                 />
-                <span id="reg-est-usuario-hint" class="field-hint">Se genera desde tu correo. Puedes personalizarlo.</span>
+                <span id="reg-est-usuario-hint" class="field-hint">Siempre es el inicio de tu correo institucional (ej. j.ferrer).</span>
                 <span id="reg-est-usuario-error" class="field-error-msg" aria-live="polite"></span>
               </div>
-              <div class="ios-input-row">
+              <div class="ios-input-row tg-combobox-row">
                 <label for="reg-est-carrera" class="ios-input-label">Programa académico</label>
-                <select
-                  id="reg-est-carrera"
-                  class="ios-input-field"
-                  aria-describedby="reg-est-carrera-error"
-                  required
-                >
-                  <option value="">Selecciona tu programa</option>
-                  <optgroup label="Ciencias Agropecuarias">
-                    <option value="Medicina Veterinaria y Zootecnia">Medicina Veterinaria y Zootecnia</option>
-                  </optgroup>
-                  <optgroup label="Ciencias Básicas">
-                    <option value="Biología">Biología</option>
-                    <option value="Química">Química</option>
-                  </optgroup>
-                  <optgroup label="Ciencias Contables, Económicas y Administrativas">
-                    <option value="Administración de Empresas">Administración de Empresas</option>
-                    <option value="Contaduría Pública">Contaduría Pública</option>
-                  </optgroup>
-                  <optgroup label="Ciencias de la Educación">
-                    <option value="Licenciatura en Ciencias Sociales">Licenciatura en Ciencias Sociales</option>
-                    <option value="Licenciatura en Educación Artística">Licenciatura en Educación Artística</option>
-                    <option value="Licenciatura en Educación Física, Deportes y Recreación">Licenciatura en Educación Física, Deportes y Recreación</option>
-                    <option value="Licenciatura en Lenguas Extranjeras con Énfasis en Inglés">Licenciatura en Lenguas Extranjeras con Énfasis en Inglés</option>
-                    <option value="Licenciatura en Literatura y Lengua Castellana">Licenciatura en Literatura y Lengua Castellana</option>
-                    <option value="Licenciatura en Matemáticas">Licenciatura en Matemáticas</option>
-                  </optgroup>
-                  <optgroup label="Derecho">
-                    <option value="Derecho (Caquetá)">Derecho (Caquetá)</option>
-                    <option value="Derecho (Guaviare)">Derecho (Guaviare)</option>
-                  </optgroup>
-                  <optgroup label="Ingeniería">
-                    <option value="Ingeniería Agroecológica (Caquetá)">Ingeniería Agroecológica (Caquetá)</option>
-                    <option value="Ingeniería Agroecológica (Guaviare)">Ingeniería Agroecológica (Guaviare)</option>
-                    <option value="Ingeniería Agroecológica (Putumayo)">Ingeniería Agroecológica (Putumayo)</option>
-                    <option value="Ingeniería de Sistemas">Ingeniería de Sistemas</option>
-                    <option value="Ingeniería de Alimentos">Ingeniería de Alimentos</option>
-                  </optgroup>
-                  <optgroup label="Ciencias de la Salud">
-                    <option value="Enfermería">Enfermería</option>
-                    <option value="Psicología">Psicología</option>
-                  </optgroup>
-                  <optgroup label="Educación a Distancia">
-                    <option value="Tecnología en Criminalística">Tecnología en Criminalística</option>
-                    <option value="Administración Financiera">Administración Financiera</option>
-                    <option value="Licenciatura en Educación Infantil">Licenciatura en Educación Infantil</option>
-                    <option value="Mercadeo">Mercadeo</option>
-                  </optgroup>
-                </select>
+                <div class="tg-combobox" data-combobox="carrera">
+                  <input
+                    id="reg-est-carrera"
+                    type="text"
+                    autocomplete="off"
+                    class="ios-input-field tg-combo-input"
+                    aria-describedby="reg-est-carrera-error"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="reg-est-carrera-list"
+                    role="combobox"
+                    required
+                    placeholder="Escribe o busca tu programa (ej. Sistemas)..."
+                  />
+                  <div id="reg-est-carrera-list" class="tg-combo-dropdown hidden" role="listbox"></div>
+                </div>
                 <span id="reg-est-carrera-error" class="field-error-msg" aria-live="polite"></span>
               </div>
-              <div class="ios-input-row">
+              <div class="ios-input-row tg-combobox-row">
                 <label for="reg-est-barrio" class="ios-input-label">Barrio o sector de residencia (Florencia)</label>
-                <select
-                  id="reg-est-barrio"
-                  class="ios-input-field"
-                  aria-describedby="reg-est-barrio-error"
-                  required
-                >
-                  <option value="">Cargando barrios de Florencia…</option>
-                </select>
+                <div class="tg-combobox" data-combobox="barrio">
+                  <input
+                    id="reg-est-barrio"
+                    type="text"
+                    autocomplete="off"
+                    class="ios-input-field tg-combo-input"
+                    aria-describedby="reg-est-barrio-error"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="reg-est-barrio-list"
+                    role="combobox"
+                    required
+                    placeholder="Escribe o busca tu barrio (ej. La Vega)..."
+                  />
+                  <div id="reg-est-barrio-list" class="tg-combo-dropdown hidden" role="listbox"></div>
+                </div>
                 <span id="reg-est-barrio-error" class="field-error-msg" aria-live="polite"></span>
               </div>
               <div class="ios-input-row">
-                <label for="reg-est-password" class="ios-input-label">Contraseña (mínimo 10 caracteres)</label>
+                <label for="reg-est-password" class="ios-input-label">Contraseña (mínimo 8 caracteres)</label>
                 <input
                   id="reg-est-password"
                   name="password"
                   type="password"
-                  minlength="10"
+                  minlength="8"
                   class="ios-input-field"
                   autocomplete="new-password"
                   aria-describedby="reg-est-password-error"
                   required
-                  placeholder="Mínimo 10 caracteres"
+                  placeholder="Mínimo 8 caracteres (Mayúscula, minúscula y número)"
                 />
                 <div class="pass-strength-track"><div id="est-pass-strength-bar" class="pass-strength-bar"></div></div>
                 <span id="est-pass-strength-label" class="pass-strength-label">Seguridad: --</span>
@@ -445,7 +422,7 @@
                   id="reg-est-password-confirm"
                   name="confirmPassword"
                   type="password"
-                  minlength="10"
+                  minlength="8"
                   class="ios-input-field"
                   autocomplete="new-password"
                   aria-describedby="reg-est-password-confirm-error"
@@ -565,17 +542,17 @@
                     <span id="reg-tucan-correo-error" class="field-error-msg" aria-live="polite"></span>
                   </div>
                   <div class="ios-input-row">
-                    <label for="reg-tucan-password" class="ios-input-label">Contraseña (mínimo 10 caracteres)</label>
+                    <label for="reg-tucan-password" class="ios-input-label">Contraseña (mínimo 8 caracteres)</label>
                     <input
                       id="reg-tucan-password"
                       name="password"
                       type="password"
-                      minlength="10"
+                      minlength="8"
                       maxlength="128"
                       class="ios-input-field"
                       aria-describedby="reg-tucan-password-error"
                       required
-                      placeholder="Mínimo 10 caracteres (letras y números)"
+                      placeholder="Mínimo 8 caracteres (Mayúscula, minúscula y número)"
                     />
                     <div class="pass-strength-wrap" aria-live="polite">
                       <div class="pass-strength-track"><div id="tucan-pass-strength-bar" class="pass-strength-bar"></div></div>
@@ -589,7 +566,7 @@
                       id="reg-tucan-password-confirm"
                       name="confirmPassword"
                       type="password"
-                      minlength="10"
+                      minlength="8"
                       maxlength="128"
                       class="ios-input-field"
                       aria-describedby="reg-tucan-password-confirm-error"
@@ -960,6 +937,6 @@
 
   <div id="portal-toast" class="ios-toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="/login.js?v=4.8"></script>
+  <script src="/login.js?v=4.9"></script>
 </body>
 </html>
