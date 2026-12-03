@@ -27,7 +27,7 @@ const items: (StepCardItem | CenterScrollItem)[] = [
     image: "/images/tucango/tucan-estudiante-pin-clean.png",
     imageAlt: "Estudiante pidiendo un Tucán desde su celular",
     title: "Pide tu Tucán",
-    description: "Elige tu sede y destino en el celular con tarifa estudiantil clara antes de confirmar.",
+    description: "Elige tu origen y destino en Florencia desde el celular con tarifa clara antes de confirmar.",
   },
   {
     id: "paso-2",
@@ -174,7 +174,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
                       <div className="mt-2">
                         <h3 className="text-lg sm:text-xl font-extrabold text-zinc-950">Viaje Seguro</h3>
                         <p className="text-sm sm:text-[15px] text-zinc-700 font-medium mt-1.5 leading-snug">
-                          Trazabilidad en vivo desde tu campus hasta tu destino.
+                          Trazabilidad en vivo desde tu punto de recogida hasta tu destino.
                         </p>
                       </div>
                     </CardContent>

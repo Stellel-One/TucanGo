@@ -29,7 +29,7 @@ const Footer = () => {
                 <img className="mb-5 h-11 w-auto" src="/images/common/logo.svg" alt="TucanGo" />
               </a>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Movilidad estudiantil segura en el campus: motoristas verificados con SOAT vigente, PIN de abordaje y tarifas transparentes en Florencia, Caquetá.
+                Movilidad segura en Florencia, Caquetá: motoristas verificados con SOAT vigente, PIN de abordaje y tarifas transparentes con respaldo de la Universidad de la Amazonia.
               </p>
             </div>
 

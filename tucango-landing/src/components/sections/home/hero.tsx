@@ -90,7 +90,7 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
           <AnimateOnView delay={0.1}>
             <Badge variant="color">
               <span>
-                Movilidad estudiantil <span className="text-white">segura</span> en el campus
+                Movilidad <span className="text-white">segura</span> en Florencia
               </span>
             </Badge>
           </AnimateOnView>

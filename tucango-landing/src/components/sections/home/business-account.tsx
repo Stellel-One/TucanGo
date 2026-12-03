@@ -15,13 +15,13 @@ const BusinessAccount = () => {
       icon: "/images/icons/bank.svg",
       title: "Estudiante / Pasajero",
       badge: "Modo Pasajero",
-      heading: "Viaja seguro por el campus con PIN y tarifa clara",
+      heading: "Viaja seguro por toda Florencia con PIN y tarifa clara",
       description:
-        "Solicita un viaje desde tu sede, verifica la placa y el SOAT del conductor antes de subir, confirma con tu PIN de 4 dígitos y califica la experiencia.",
+        "Solicita un viaje desde cualquier punto de la ciudad, verifica la placa y el SOAT del conductor antes de subir, confirma con tu PIN de 4 dígitos y califica la experiencia.",
       image: "/images/tucango/tucan-estudiante-pin-clean.png",
       imageAlt: "Estudiante TucanGo con celular y casco 3D",
       bgImage: "/images/tucango/campus/sede-porvenir-sat.jpg",
-      bgLabel: "Sede Porvenir · Universidad de la Amazonia",
+      bgLabel: "Sede Porvenir · Florencia, Caquetá",
       link: "https://tucango.stellel.com",
     },
     {
@@ -30,11 +30,11 @@ const BusinessAccount = () => {
       badge: "Modo Conductor",
       heading: "Formaliza tus viajes con respaldo universitario",
       description:
-        "Recibe solicitudes en vivo en el radar del campus, gestiona tus pagos por Efectivo, Nequi o Daviplata y construye tu reputación como Tucán verificado.",
+        "Recibe solicitudes en vivo en el radar de Florencia, gestiona tus pagos por Efectivo, Nequi o Daviplata y construye tu reputación como Tucán verificado.",
       image: "/images/tucango/tucan-moto-llegando-clean.png",
       imageAlt: "Tucán motorista llegando en moto 3D",
       bgImage: "/images/tucango/campus/sede-centro-sat.jpg",
-      bgLabel: "Sede Centro · Florencia, Caquetá",
+      bgLabel: "Centro · Florencia, Caquetá",
       link: "https://tucango.stellel.com",
     },
     {
@@ -43,11 +43,11 @@ const BusinessAccount = () => {
       badge: "Bienestar Universitario",
       heading: "Verificación, auditoría y trazabilidad interna",
       description:
-        "La Universidad actúa como garante de verificación de documentos (cédula, placa y SOAT vigente) y trazabilidad de viajes dentro del ámbito del campus.",
+        "La Universidad actúa como garante de verificación de documentos (cédula, placa y SOAT vigente) y trazabilidad de viajes para la seguridad de la comunidad.",
       image: "/images/tucango/tucan-admin-bienestar-clean.png",
       imageAlt: "Tucán Admin de Bienestar Universitario 3D",
       bgImage: "/images/tucango/campus/campus-corridor.png",
-      bgLabel: "Campus Universitario · Bienestar",
+      bgLabel: "Bienestar Universitario · Uniamazonia",
       link: "https://tucango.stellel.com",
     },
   ];

@@ -27,7 +27,7 @@ const MobileApp = () => {
     {
       title: "Acceso institucional en segundos",
       description:
-        "Inicia sesión como Estudiante o Motorista Tucán y gestiona tus trayectos entre sedes desde cualquier celular.",
+        "Inicia sesión como Estudiante o Motorista Tucán y gestiona tus trayectos por toda Florencia desde cualquier celular.",
     },
     {
       title: "Respaldo de Bienestar Universitario",

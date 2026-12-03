@@ -139,7 +139,7 @@ const Integrations = () => {
               <span className="inline-block pr-1 bg-gradient-to-r from-emerald-400 to-amber-300 bg-clip-text text-transparent">
                 moverte seguro
               </span>{" "}
-              en la U.
+              por Florencia.
             </h2>
             <p className="text-sm sm:text-base md:text-lg text-zinc-200 max-w-[520px] mx-auto mb-7">
               Estudiantes, motoristas verificados y Bienestar Universitario conectados en tiempo real.
