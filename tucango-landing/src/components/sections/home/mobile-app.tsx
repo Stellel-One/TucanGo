@@ -54,7 +54,7 @@ const MobileApp = () => {
           className="absolute -inset-8 scale-110"
         >
           <img
-            src="/images/tucango/campus/sede-centro-sat.jpg"
+            src="/images/tucango/campus/sede-centro-sat.webp"
             alt="Florencia y Universidad de la Amazonia"
             className="w-full h-full object-cover opacity-35"
             loading="lazy"
@@ -137,7 +137,7 @@ const MobileApp = () => {
           >
             <img
               className="w-full h-auto object-contain drop-shadow-[0_32px_58px_rgba(16,185,129,0.40)]"
-              src="/images/tucango/hero-phone-login-3d.png"
+              src="/images/tucango/hero-phone-login-3d.webp"
               alt="Celular 3D con pantalla de inicio de sesión TucanGo"
               loading="lazy"
             />

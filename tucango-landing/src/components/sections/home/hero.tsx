@@ -13,15 +13,15 @@ const goLetters = ["G", "o"];
 
 const florenciaSlides = [
   {
-    src: "/images/tucango/campus/sede-porvenir-sat.jpg",
+    src: "/images/tucango/campus/sede-porvenir-sat.webp",
     label: "Sede Porvenir · Universidad de la Amazonia",
   },
   {
-    src: "/images/tucango/florencia-safety-map.png",
+    src: "/images/tucango/florencia-safety-map.webp",
     label: "Rutas Seguras · Florencia, Caquetá",
   },
   {
-    src: "/images/tucango/campus/sede-centro-sat.jpg",
+    src: "/images/tucango/campus/sede-centro-sat.webp",
     label: "Sede Centro · Universidad de la Amazonia",
   },
 ];
@@ -170,7 +170,7 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
                 className={`relative w-[220px] sm:w-[255px] md:w-[285px] lg:w-[295px] ${isMobile ? "" : "animate-float"}`}
               >
                 <img
-                  src="/images/tucango/hero-phone-student-3d.png"
+                  src="/images/tucango/hero-phone-student-3d.webp"
                   alt="Celular 3D Vista Estudiante pidiendo un Tucán"
                   className="w-full h-auto object-contain drop-shadow-[0_28px_50px_rgba(5,150,105,0.38)]"
                   fetchPriority="high"
@@ -198,7 +198,7 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
                 className={`relative w-[220px] sm:w-[255px] md:w-[285px] lg:w-[295px] ${isMobile ? "" : "animate-float-slow"}`}
               >
                 <img
-                  src="/images/tucango/hero-phone-tucan-3d.png"
+                  src="/images/tucango/hero-phone-tucan-3d.webp"
                   alt="Celular 3D Vista Motorista Tucán con notificación de aceptar viaje"
                   className="w-full h-auto object-contain drop-shadow-[0_28px_50px_rgba(227,6,19,0.28)]"
                   fetchPriority="high"

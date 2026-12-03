@@ -80,14 +80,14 @@ const Integrations = () => {
 
   const items = useMemo<EcoItem[]>(() => {
     const raw = [
-      { id: "est", src: "/images/tucango/tucan-estudiante-pin-clean.png", label: "Estudiante", dx: 13, dy: 20, t: 0.12 },
-      { id: "shd", src: "/images/tucango/icon-3d-shield.png", label: "SOAT Verificado", dx: 87, dy: 20, t: 0.22 },
-      { id: "mot", src: "/images/tucango/tucan-moto-llegando-clean.png", label: "Tucán en Camino", dx: 13, dy: 78, t: 0.34 },
-      { id: "pin", src: "/images/tucango/icon-3d-pin.png", label: "Mapa Florencia", dx: 87, dy: 78, t: 0.44 },
-      { id: "lleg", src: "/images/tucango/tucan-moto-llegada-clean.png", label: "Llegada Segura", dx: 50, dy: 15, t: 0.56 },
-      { id: "pay", src: "/images/tucango/icon-3d-pay.png", label: "Tarifa Justa", dx: 50, dy: 85, t: 0.66 },
-      { id: "adm", src: "/images/tucango/tucan-admin-bienestar-clean.png", label: "Bienestar", dx: 9, dy: 50, t: 0.78 },
-      { id: "via", src: "/images/tucango/tucan-moto-estudiante-clean.png", label: "Viaje Seguro", dx: 91, dy: 50, t: 0.88 },
+      { id: "est", src: "/images/tucango/tucan-estudiante-pin-clean.webp", label: "Estudiante", dx: 13, dy: 20, t: 0.12 },
+      { id: "shd", src: "/images/tucango/icon-3d-shield.webp", label: "SOAT Verificado", dx: 87, dy: 20, t: 0.22 },
+      { id: "mot", src: "/images/tucango/tucan-moto-llegando-clean.webp", label: "Tucán en Camino", dx: 13, dy: 78, t: 0.34 },
+      { id: "pin", src: "/images/tucango/icon-3d-pin.webp", label: "Mapa Florencia", dx: 87, dy: 78, t: 0.44 },
+      { id: "lleg", src: "/images/tucango/tucan-moto-llegada-clean.webp", label: "Llegada Segura", dx: 50, dy: 15, t: 0.56 },
+      { id: "pay", src: "/images/tucango/icon-3d-pay.webp", label: "Tarifa Justa", dx: 50, dy: 85, t: 0.66 },
+      { id: "adm", src: "/images/tucango/tucan-admin-bienestar-clean.webp", label: "Bienestar", dx: 9, dy: 50, t: 0.78 },
+      { id: "via", src: "/images/tucango/tucan-moto-estudiante-clean.webp", label: "Viaje Seguro", dx: 91, dy: 50, t: 0.88 },
     ];
     return raw.map((r) => ({
       id: r.id,
@@ -117,7 +117,7 @@ const Integrations = () => {
         {/* Florencia / Universidad de la Amazonia Background */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
-            src="/images/tucango/campus/sede-porvenir-sat.jpg"
+            src="/images/tucango/campus/sede-porvenir-sat.webp"
             alt="Campus Universidad de la Amazonia — Florencia, Caquetá"
             className="w-full h-full object-cover opacity-40"
             loading="lazy"

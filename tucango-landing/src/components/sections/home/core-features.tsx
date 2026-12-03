@@ -18,7 +18,7 @@ const CoreFeatures = () => {
           {/* Real Florencia Mapbox Background */}
           <div className="absolute inset-0 z-0 pointer-events-none">
             <img
-              src="/images/tucango/florencia-safety-map.png"
+              src="/images/tucango/florencia-safety-map.webp"
               alt="Mapa de rutas seguras en Florencia, Caquetá"
               className="w-full h-full object-cover opacity-55 scale-105"
               loading="lazy"
@@ -87,7 +87,7 @@ const CoreFeatures = () => {
             className="lg:col-span-5 relative z-10 flex justify-center lg:justify-end"
           >
             <img
-              src="/images/tucango/tucan-moto-llegada-clean.png"
+              src="/images/tucango/tucan-moto-llegada-clean.webp"
               alt="Llegada segura confirmada TucanGo"
               className="w-[230px] sm:w-[340px] md:w-[420px] lg:w-[490px] max-w-full h-auto object-contain animate-float-slow drop-shadow-[0_28px_48px_rgba(16,185,129,0.45)]"
               loading="lazy"

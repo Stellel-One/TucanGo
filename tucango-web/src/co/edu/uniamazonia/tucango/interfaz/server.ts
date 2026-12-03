@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { TucanGoFacade, type ActualizarPerfilDTO } from "../mundo/TucanGoFacade.ts";
 import { SqliteSistemaRepository } from "../mundo/SqliteSistemaRepository.ts";
@@ -338,15 +339,24 @@ function sendJson(
   res.end(JSON.stringify(data));
 }
 
-// F7: Cache Control estricto
+const COMPRESSIBLE_MIME = new Set([
+  "text/html",
+  "text/css",
+  "text/javascript",
+  "application/json",
+  "image/svg+xml"
+]);
+
+// F7: Cache Control estricto + Compresión Brotli/Gzip + ETag (304)
 function serveStatic(
   res: http.ServerResponse,
   filePath: string,
   contentType: string,
-  cacheControl?: string
+  cacheControl?: string,
+  req?: http.IncomingMessage
 ): void {
-  fs.readFile(filePath, (err, content) => {
-    if (err) {
+  fs.stat(filePath, (statErr, stats) => {
+    if (statErr || !stats.isFile()) {
       res.writeHead(404, {
         "Content-Type": "text/plain; charset=utf-8",
         ...SECURITY_HEADERS
@@ -355,19 +365,94 @@ function serveStatic(
       return;
     }
 
-    const defaultCache =
-      contentType === "text/html" ||
-      contentType === "text/css" ||
-      contentType === "text/javascript"
-        ? "no-cache, must-revalidate"
-        : "public, max-age=3600";
+    const etag = `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}"`;
+    const normalizedPath = filePath.replace(/\\/g, "/");
+    const isHashedLandingAsset = normalizedPath.includes("/landing/assets/");
+    const isImage = contentType.startsWith("image/");
 
-    res.writeHead(200, {
-      "Content-Type": `${contentType}; charset=utf-8`,
-      "Cache-Control": cacheControl || defaultCache,
-      ...SECURITY_HEADERS
+    const defaultCache = isHashedLandingAsset
+      ? "public, max-age=31536000, immutable"
+      : isImage
+        ? "public, max-age=604800, stale-while-revalidate=86400"
+        : contentType === "text/html" ||
+            contentType === "text/css" ||
+            contentType === "text/javascript"
+          ? "no-cache, must-revalidate"
+          : "public, max-age=3600";
+
+    const finalCache = cacheControl || defaultCache;
+
+    if (req && req.headers["if-none-match"] === etag && !finalCache.includes("no-store")) {
+      res.writeHead(304, {
+        ETag: etag,
+        "Cache-Control": finalCache,
+        Vary: "Accept-Encoding",
+        ...SECURITY_HEADERS
+      });
+      res.end();
+      return;
+    }
+
+    fs.readFile(filePath, (err, content) => {
+      if (err) {
+        res.writeHead(404, {
+          "Content-Type": "text/plain; charset=utf-8",
+          ...SECURITY_HEADERS
+        });
+        res.end("404 Not Found");
+        return;
+      }
+
+      const headers: Record<string, string> = {
+        "Content-Type": contentType.startsWith("text/") || contentType === "application/json" || contentType === "image/svg+xml"
+          ? `${contentType}; charset=utf-8`
+          : contentType,
+        "Cache-Control": finalCache,
+        ETag: etag,
+        Vary: "Accept-Encoding",
+        ...SECURITY_HEADERS
+      };
+
+      const acceptEncoding = typeof req?.headers["accept-encoding"] === "string"
+        ? req.headers["accept-encoding"]
+        : "";
+
+      if (COMPRESSIBLE_MIME.has(contentType) && content.length > 1024) {
+        if (acceptEncoding.includes("br")) {
+          zlib.brotliCompress(
+            content,
+            { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } },
+            (zErr, compressed) => {
+              if (!zErr && compressed.length < content.length) {
+                headers["Content-Encoding"] = "br";
+                res.writeHead(200, headers);
+                res.end(compressed);
+                return;
+              }
+              res.writeHead(200, headers);
+              res.end(content);
+            }
+          );
+          return;
+        }
+        if (acceptEncoding.includes("gzip")) {
+          zlib.gzip(content, { level: 6 }, (zErr, compressed) => {
+            if (!zErr && compressed.length < content.length) {
+              headers["Content-Encoding"] = "gzip";
+              res.writeHead(200, headers);
+              res.end(compressed);
+              return;
+            }
+            res.writeHead(200, headers);
+            res.end(content);
+          });
+          return;
+        }
+      }
+
+      res.writeHead(200, headers);
+      res.end(content);
     });
-    res.end(content);
   });
 }
 
@@ -811,7 +896,7 @@ export function crearServidor(
       if (pathname === "/") {
         const landingHtml = path.join(path.resolve(publicDir), "landing", "index.html");
         if (fs.existsSync(landingHtml)) {
-          serveStatic(res, landingHtml, "text/html", "no-cache");
+          serveStatic(res, landingHtml, "text/html", "no-cache", req);
           return;
         }
         const sesion = obtenerSesionRequest(req, facade);
@@ -832,7 +917,7 @@ export function crearServidor(
           return;
         }
         const appHtml = path.join(path.resolve(publicDir), "index.html");
-        serveStatic(res, appHtml, "text/html", "no-store, private");
+        serveStatic(res, appHtml, "text/html", "no-store, private", req);
         return;
       }
 
@@ -1800,7 +1885,7 @@ export function crearServidor(
     const filePath = resolverArchivoPublico(publicDir, pathname);
     if (filePath && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
       const ext = path.extname(filePath).toLowerCase();
-      serveStatic(res, filePath, MIME_TYPES[ext] || "text/plain");
+      serveStatic(res, filePath, MIME_TYPES[ext] || "text/plain", undefined, req);
       return;
     }
 

@@ -24,7 +24,7 @@ const items: (StepCardItem | CenterScrollItem)[] = [
     id: "paso-1",
     type: "step",
     step: "Paso 1",
-    image: "/images/tucango/tucan-estudiante-pin-clean.png",
+    image: "/images/tucango/tucan-estudiante-pin-clean.webp",
     imageAlt: "Estudiante pidiendo un Tucán desde su celular",
     title: "Pide tu Tucán",
     description: "Elige tu origen y destino en Florencia desde el celular con tarifa clara antes de confirmar.",
@@ -33,7 +33,7 @@ const items: (StepCardItem | CenterScrollItem)[] = [
     id: "paso-2",
     type: "step",
     step: "Paso 2",
-    image: "/images/tucango/tucan-moto-llegando-clean.png",
+    image: "/images/tucango/tucan-moto-llegando-clean.webp",
     imageAlt: "Motorista Tucán verificado en camino",
     title: "Tu Tucán va en camino",
     description: "Un motorista verificado con placa y SOAT vigente acepta y llega a tu punto.",
@@ -46,7 +46,7 @@ const items: (StepCardItem | CenterScrollItem)[] = [
     id: "paso-3",
     type: "step",
     step: "Paso 3",
-    image: "/images/tucango/tucan-moto-llegada-clean.png",
+    image: "/images/tucango/tucan-moto-llegada-clean.webp",
     imageAlt: "Llegada segura confirmada en TucanGo",
     title: "Valida PIN y llega seguro",
     description: "Confirma tu PIN de 4 dígitos, paga en Efectivo, Nequi o Daviplata y califica.",
@@ -55,7 +55,7 @@ const items: (StepCardItem | CenterScrollItem)[] = [
     id: "paso-4",
     type: "step",
     step: "Paso 4",
-    image: "/images/tucango/tucan-admin-bienestar-clean.png",
+    image: "/images/tucango/tucan-admin-bienestar-clean.webp",
     imageAlt: "Bienestar Universitario verificando y auditando viajes",
     title: "Respaldo y Auditoría",
     description: "Bienestar Universitario garantiza trazabilidad, reputación y verificación interna.",
@@ -165,7 +165,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
                           className="relative z-20 pointer-events-none w-full h-full flex items-center justify-center"
                         >
                           <img
-                            src="/images/tucango/tucan-moto-estudiante-clean.png"
+                            src="/images/tucango/tucan-moto-estudiante-clean.webp"
                             alt="Tucán en moto con estudiante — TucanGo"
                             className="w-full h-full object-contain drop-shadow-[0_18px_32px_rgba(0,104,55,0.34)]"
                           />
