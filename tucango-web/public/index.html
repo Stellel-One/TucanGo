@@ -4,28 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TucanGo · Movilidad Universitaria · Uniamazonia</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/tucango-moto-logo.svg" />
-  <link rel="alternate icon" type="image/png" href="/assets/brand/tucango-brandmark-geometric.png" />
-  <link rel="apple-touch-icon" href="/assets/brand/tucango-brandmark-geometric.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/tucango-moto-logo.svg?v=3" />
+  <link rel="alternate icon" type="image/png" href="/assets/models/tucan-moto-estudiante.png?v=3" />
+  <link rel="apple-touch-icon" href="/assets/models/tucan-moto-estudiante.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=5.7" />
+  <link rel="stylesheet" href="/styles.css?v=5.8" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
+      <a href="/" class="brand-group" style="text-decoration:none;color:inherit;" title="Ir a la página principal de TucanGo">
         <div class="brand-emblem" aria-hidden="true">
           <img
-            src="/assets/brand/tucango-moto-logo.svg"
-            alt="Logotipo TucanGo: Tucán en motocicleta llevando a un estudiante"
-            width="36"
-            height="36"
-            onerror="this.src='/assets/brand/tucango-brandmark-geometric.png';"
+            src="/assets/brand/tucango-moto-logo.svg?v=3"
+            alt="Logotipo oficial TucanGo: Tucán en motocicleta llevando a un estudiante"
+            width="42"
+            height="42"
+            style="border-radius:10px;object-fit:contain;"
           />
         </div>
         <div class="brand-copy">
@@ -35,7 +35,7 @@
           </div>
           <p class="brand-subtitle">Movilidad Universitaria · Florencia, Caquetá</p>
         </div>
-      </div>
+      </a>
 
       <div class="topbar-actions">
         <div id="sse-pill" class="sse-pill" title="Estado de conexión en tiempo real">
@@ -71,12 +71,21 @@
     <!-- ==================== DASHBOARD EJECUTIVO ADMIN (SIN MAPA INMEDIATO) ==================== -->
     <section id="admin-dashboard-view" class="admin-dashboard hidden" aria-label="Panel Administrativo Uniamazonia">
       <div class="admin-dash-header">
-        <div>
-          <span class="admin-eyebrow">OBSERVATORIO DE MOVILIDAD UNIVERSITARIA · LEY 30 DE 1992</span>
-          <h1>Panel Institucional TucanGo</h1>
-          <p class="muted-sub">
-            Estadísticas agregadas de demanda estudiantil, cobertura por barrios y auditoría de Tucanes verificados.
-          </p>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <img
+            src="/assets/models/tucan-admin-bienestar.png?v=3"
+            alt="Tucán Administrador de Bienestar Universitario 3D"
+            width="76"
+            height="76"
+            style="flex-shrink:0;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,104,55,0.22));"
+          />
+          <div>
+            <span class="admin-eyebrow">OBSERVATORIO DE MOVILIDAD UNIVERSITARIA · LEY 30 DE 1992</span>
+            <h1>Panel Institucional TucanGo</h1>
+            <p class="muted-sub">
+              Estadísticas agregadas de demanda estudiantil, cobertura por barrios y auditoría de Tucanes verificados.
+            </p>
+          </div>
         </div>
         <div class="admin-dash-actions">
           <button type="button" id="btn-admin-export-csv" class="btn-secondary">
@@ -295,7 +304,7 @@
               <div class="rappi-banner-model-wrap">
                 <img
                   id="map-rappi-model-img"
-                  src="/assets/models/tucan-moto-llegando.png?v=2"
+                  src="/assets/models/tucan-moto-llegando.png?v=3"
                   alt="Tucán TucanGo en motocicleta 3D"
                   class="rappi-banner-model-img"
                   width="56"
@@ -461,11 +470,12 @@
                   <div class="radar-wave-ring ring-1" aria-hidden="true"></div>
                   <div class="radar-wave-ring ring-2" aria-hidden="true"></div>
                   <img
-                    src="/assets/brand/tucango-moto-logo.svg"
+                    src="/assets/brand/tucango-moto-logo.svg?v=3"
                     alt="Buscando Tucán disponible"
                     class="tracking-tucan-moto-svg"
                     width="58"
                     height="58"
+                    style="border-radius:12px;"
                   />
                   <div class="tracking-radar-copy">
                     <span class="radar-pulse-tag">CONECTANDO CON TUCANES DISPONIBLES</span>
@@ -478,7 +488,7 @@
                     <div class="tracking-model-glow" aria-hidden="true"></div>
                     <img
                       id="tracking-model-img"
-                      src="/assets/models/tucan-moto-llegando.png?v=2"
+                      src="/assets/models/tucan-moto-llegando.png?v=3"
                       alt="Modelo 3D Tucán en motocicleta"
                       class="tracking-model-3d-img"
                       width="92"
@@ -497,7 +507,7 @@
                   <div class="tracking-progress-track rappi-track">
                     <div class="tracking-progress-fill" id="tracking-progress-bar" style="width: 0%"></div>
                     <div class="tracking-progress-moto-badge" id="tracking-progress-thumb" style="left: 0%">
-                      <img id="tracking-thumb-img" src="/assets/models/tucan-moto-llegando.png" alt="" width="22" height="22" />
+                      <img id="tracking-thumb-img" src="/assets/models/tucan-moto-llegando.png?v=3" alt="" width="22" height="22" />
                     </div>
                   </div>
                   <div class="tracking-progress-meta mono-text">
@@ -710,10 +720,19 @@
 
             <!-- FEED SEGMENTADO POR ROL (PESTAÑA ACTIVIDAD) -->
             <section id="section-actividad" class="feed-section hidden">
-              <div class="activity-brand-banner">
+              <div class="activity-brand-banner" style="position:relative;overflow:hidden;">
                 <img
-                  src="/assets/brand/tucango-rutas-sedes-florencia.png"
-                  alt="Corredores universitarios entre Sede Porvenir y Centro IDEMA"
+                  src="/assets/brand/florencia-safety-map.png?v=3"
+                  alt="Mapa real de corredores universitarios en Florencia entre Sede Porvenir y Centro"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  src="/assets/models/tucan-moto-llegada.png?v=3"
+                  alt="Tucán llegada segura 3D"
+                  width="96"
+                  height="96"
+                  style="position:absolute;right:14px;bottom:6px;width:96px;height:96px;object-fit:contain;z-index:2;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,0.45));"
                   loading="lazy"
                   decoding="async"
                 />
@@ -771,7 +790,7 @@
               <article class="profile-id-card">
                 <div class="profile-card-cover">
                   <img
-                    src="/assets/brand/tucango-web-hero-campus.png"
+                    src="/assets/brand/campus-corridor.png?v=3"
                     alt="Portada Campus Universidad de la Amazonia TucanGo"
                     loading="lazy"
                     decoding="async"
@@ -802,11 +821,12 @@
                         Quitar foto
                       </button>
                       <img
-                        src="/assets/brand/tucango-moto-logo.svg"
+                        src="/assets/brand/tucango-moto-logo.svg?v=3"
                         alt="Sello TucanGo"
                         class="profile-mini-seal"
-                        width="36"
-                        height="36"
+                        width="38"
+                        height="38"
+                        style="border-radius:8px;"
                       />
                     </div>
                   </div>

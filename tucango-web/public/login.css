@@ -1213,7 +1213,7 @@ body {
   z-index: 2;
 }
 
-.story-slide img {
+.story-slide > img:first-child {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1223,7 +1223,7 @@ body {
   will-change: transform;
 }
 
-.story-slide.active img {
+.story-slide.active > img:first-child {
   animation: storyKenBurns 4.5s ease-out forwards;
 }
 

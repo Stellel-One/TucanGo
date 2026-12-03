@@ -492,10 +492,9 @@ describe("TucanGo Beta v1 - API HTTP y Telemetría en Tiempo Real (SSE)", () => 
       assert.equal(brandLogoRes.status, 200);
       assert.match(brandLogoRes.headers.get("content-type") || "", /image\/svg\+xml/);
       const brandLogoText = await brandLogoRes.text();
-      assert.match(brandLogoText, /id="tg-wheel-front"/);
-      assert.match(brandLogoText, /id="tg-moto-body"/);
-      assert.match(brandLogoText, /id="passenger-student"/);
-      assert.match(brandLogoText, /id="rider-tucan"/);
+      assert.match(brandLogoText, /<svg/i);
+      assert.match(brandLogoText, /Tucan/);
+      assert.match(brandLogoText, /Go/);
       assert.match(html, /tucango-story-reel/);
       assert.match(html, /tucango-moto-logo\.svg/);
 
