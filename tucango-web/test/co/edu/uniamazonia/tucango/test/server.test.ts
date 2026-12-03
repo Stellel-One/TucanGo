@@ -712,16 +712,17 @@ describe("TucanGo Beta v1 - API HTTP y Telemetría en Tiempo Real (SSE)", () => 
       });
       assert.equal(regMotLoginRes.status, 200);
 
-      // Auth Gate: sin sesión, GET / y GET /app redirigen 302 -> /login
+      // Landing pública en /: GET / sirve la landing 200 OK; Auth Gate en GET /app redirige 302 -> /login
       const anonRootRes = await fetch(`${baseUrl}/`, { redirect: "manual" });
-      assert.equal(anonRootRes.status, 302);
-      assert.equal(anonRootRes.headers.get("location"), "/login");
+      assert.equal(anonRootRes.status, 200);
+      const landingHtml = await anonRootRes.text();
+      assert.match(landingHtml, /TucanGo/i);
 
       const anonAppRes = await fetch(`${baseUrl}/app`, { redirect: "manual" });
       assert.equal(anonAppRes.status, 302);
       assert.equal(anonAppRes.headers.get("location"), "/login");
 
-      // Con cookie Pasajero: GET / -> /app y GET /app -> 200 OK; RBAC bloquea aceptar viaje (403)
+      // Con cookie Pasajero: GET / sigue sirviendo la landing (200 OK), GET /index.html -> /app y GET /app -> 200 OK
       const authPasajeroLogin = await fetch(`${baseUrl}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -733,8 +734,14 @@ describe("TucanGo Beta v1 - API HTTP y Telemetría en Tiempo Real (SSE)", () => 
         headers: { Cookie: activeCookie },
         redirect: "manual"
       });
-      assert.equal(authRootRes.status, 302);
-      assert.equal(authRootRes.headers.get("location"), "/app");
+      assert.equal(authRootRes.status, 200);
+
+      const authIndexRes = await fetch(`${baseUrl}/index.html`, {
+        headers: { Cookie: activeCookie },
+        redirect: "manual"
+      });
+      assert.equal(authIndexRes.status, 302);
+      assert.equal(authIndexRes.headers.get("location"), "/app");
 
       const authAppRes = await fetch(`${baseUrl}/app`, {
         headers: { Cookie: activeCookie },

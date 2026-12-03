@@ -76,6 +76,7 @@ const MIME_TYPES: Record<string, string> = {
   ".gif": "image/gif",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
+  ".mp4": "video/mp4",
   ".glb": "model/gltf-binary",
   ".gltf": "model/gltf+json"
 };
@@ -696,16 +697,23 @@ function construirEstadoDTO(
 
 function resolverArchivoPublico(publicDir: string, pathname: string): string | null {
   const baseResuelta = path.resolve(publicDir);
-  const limpio =
-    pathname === "/"
-      ? "index.html"
-      : pathname === "/login" || pathname === "/login/"
-        ? "login.html"
-        : pathname === "/politicas" || pathname === "/politicas/"
-          ? "politicas.html"
-          : pathname === "/favicon.ico" || pathname === "/favicon.svg"
-          ? "assets/brand/tucango-moto-logo.svg"
-          : pathname.replace(/^\/+/, "");
+  let limpio: string;
+  if (pathname === "/") {
+    limpio = "landing/index.html";
+  } else if (pathname === "/login" || pathname === "/login/") {
+    limpio = "login.html";
+  } else if (pathname === "/politicas" || pathname === "/politicas/") {
+    limpio = "politicas.html";
+  } else if (pathname === "/favicon.ico" || pathname === "/favicon.svg") {
+    const landingFavicon = path.resolve(baseResuelta, "landing/favicon.svg");
+    limpio = fs.existsSync(landingFavicon)
+      ? "landing/favicon.svg"
+      : "assets/brand/tucango-moto-logo.svg";
+  } else if (pathname.startsWith("/images/")) {
+    limpio = "landing" + pathname;
+  } else {
+    limpio = pathname.replace(/^\/+/, "");
+  }
   const candidato = path.resolve(baseResuelta, limpio);
   if (candidato !== baseResuelta && !candidato.startsWith(baseResuelta + path.sep)) {
     return null;
@@ -800,7 +808,18 @@ export function crearServidor(
     }
 
     try {
-      if (pathname === "/" || pathname === "/index.html") {
+      if (pathname === "/") {
+        const landingHtml = path.join(path.resolve(publicDir), "landing", "index.html");
+        if (fs.existsSync(landingHtml)) {
+          serveStatic(res, landingHtml, "text/html", "no-cache");
+          return;
+        }
+        const sesion = obtenerSesionRequest(req, facade);
+        redirectTo(res, sesion ? "/app" : "/login");
+        return;
+      }
+
+      if (pathname === "/index.html") {
         const sesion = obtenerSesionRequest(req, facade);
         redirectTo(res, sesion ? "/app" : "/login");
         return;
