@@ -1,10 +1,9 @@
 import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { motion, MotionValue, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 interface EcoItem {
   id: string;
@@ -46,8 +45,8 @@ const Floating3DItem = ({
         scale,
       }}
     >
-      <div className="-translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 rounded-2xl bg-black/60 border border-white/15 p-3 sm:p-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-md">
-        <div className="w-[56px] h-[56px] sm:w-[74px] sm:h-[74px] md:w-[88px] md:h-[88px] flex items-center justify-center">
+      <div className="-translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 rounded-2xl bg-black/60 border border-white/15 p-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-md">
+        <div className="w-[74px] h-[74px] xl:w-[88px] xl:h-[88px] flex items-center justify-center">
           <img
             src={item.src}
             alt={item.label}
@@ -55,7 +54,7 @@ const Floating3DItem = ({
             loading="lazy"
           />
         </div>
-        <span className="text-[11px] sm:text-xs font-bold text-white/95 whitespace-nowrap">
+        <span className="text-xs font-bold text-white/95 whitespace-nowrap">
           {item.label}
         </span>
       </div>
@@ -65,7 +64,14 @@ const Floating3DItem = ({
 
 const Integrations = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const isMobile = useIsMobile();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsDesktop(window.innerWidth >= 1024);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -74,34 +80,40 @@ const Integrations = () => {
 
   const items = useMemo<EcoItem[]>(() => {
     const raw = [
-      { id: "est", src: "/images/tucango/tucan-estudiante-pin-clean.png", label: "Estudiante", mx: 18, my: 18, dx: 14, dy: 20, t: 0.12 },
-      { id: "shd", src: "/images/tucango/icon-3d-shield.png", label: "SOAT Verificado", mx: 82, my: 18, dx: 86, dy: 20, t: 0.22 },
-      { id: "mot", src: "/images/tucango/tucan-moto-llegando-clean.png", label: "Tucán en Camino", mx: 18, my: 82, dx: 14, dy: 78, t: 0.34 },
-      { id: "pin", src: "/images/tucango/icon-3d-pin.png", label: "Mapa Florencia", mx: 82, my: 82, dx: 86, dy: 78, t: 0.44 },
-      { id: "lleg", src: "/images/tucango/tucan-moto-llegada-clean.png", label: "Llegada Segura", mx: 50, my: 16, dx: 50, dy: 15, t: 0.56 },
-      { id: "pay", src: "/images/tucango/icon-3d-pay.png", label: "Tarifa Justa", mx: 50, my: 84, dx: 50, dy: 85, t: 0.66 },
-      { id: "adm", src: "/images/tucango/tucan-admin-bienestar-clean.png", label: "Bienestar", mx: 24, my: 50, dx: 10, dy: 50, t: 0.78 },
-      { id: "via", src: "/images/tucango/tucan-moto-estudiante-clean.png", label: "Viaje Seguro", mx: 76, my: 50, dx: 90, dy: 50, t: 0.88 },
+      { id: "est", src: "/images/tucango/tucan-estudiante-pin-clean.png", label: "Estudiante", dx: 13, dy: 20, t: 0.12 },
+      { id: "shd", src: "/images/tucango/icon-3d-shield.png", label: "SOAT Verificado", dx: 87, dy: 20, t: 0.22 },
+      { id: "mot", src: "/images/tucango/tucan-moto-llegando-clean.png", label: "Tucán en Camino", dx: 13, dy: 78, t: 0.34 },
+      { id: "pin", src: "/images/tucango/icon-3d-pin.png", label: "Mapa Florencia", dx: 87, dy: 78, t: 0.44 },
+      { id: "lleg", src: "/images/tucango/tucan-moto-llegada-clean.png", label: "Llegada Segura", dx: 50, dy: 15, t: 0.56 },
+      { id: "pay", src: "/images/tucango/icon-3d-pay.png", label: "Tarifa Justa", dx: 50, dy: 85, t: 0.66 },
+      { id: "adm", src: "/images/tucango/tucan-admin-bienestar-clean.png", label: "Bienestar", dx: 9, dy: 50, t: 0.78 },
+      { id: "via", src: "/images/tucango/tucan-moto-estudiante-clean.png", label: "Viaje Seguro", dx: 91, dy: 50, t: 0.88 },
     ];
     return raw.map((r) => ({
       id: r.id,
       src: r.src,
       label: r.label,
-      x: isMobile ? r.mx : r.dx,
-      y: isMobile ? r.my : r.dy,
+      x: r.dx,
+      y: r.dy,
       scrollThreshold: r.t,
     }));
-  }, [isMobile]);
+  }, []);
 
   return (
     <section
       ref={sectionRef}
       className="relative bg-black"
       id="integrations"
-      style={{ height: "230vh" }}
+      style={isDesktop ? { height: "230vh" } : undefined}
     >
-      {/* Sticky full-screen viewport over Florencia & Uniamazonia background */}
-      <div className="sticky top-0 h-screen flex items-center justify-center overflow-hidden">
+      {/* Desktop: Sticky full-screen viewport | Mobile/Tablet: Clean stacked responsive grid */}
+      <div
+        className={
+          isDesktop
+            ? "sticky top-0 h-screen flex items-center justify-center overflow-hidden"
+            : "relative py-16 sm:py-20 overflow-hidden"
+        }
+      >
         {/* Florencia / Universidad de la Amazonia Background */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
@@ -120,20 +132,20 @@ const Integrations = () => {
               Ecosistema TucanGo · Florencia
             </span>
             <h2
-              className="text-3xl sm:text-5xl md:text-[58px] font-extrabold text-white leading-[1.1] tracking-tight max-w-[680px] mx-auto mb-5"
+              className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-white leading-[1.12] tracking-tight max-w-[660px] mx-auto mb-5"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               Todo lo que necesitas para{" "}
-              <span className="bg-gradient-to-r from-emerald-400 to-amber-300 bg-clip-text text-transparent">
+              <span className="inline-block pr-1 bg-gradient-to-r from-emerald-400 to-amber-300 bg-clip-text text-transparent">
                 moverte seguro
               </span>{" "}
               en la U.
             </h2>
-            <p className="text-base sm:text-lg text-zinc-200 max-w-[520px] mx-auto mb-7">
+            <p className="text-sm sm:text-base md:text-lg text-zinc-200 max-w-[520px] mx-auto mb-7">
               Estudiantes, motoristas verificados y Bienestar Universitario conectados en tiempo real.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Button size="lg" asChild>
+              <Button size="lg" className="w-full sm:w-auto" asChild>
                 <a href="/app">
                   Entrar a TucanGo
                   <ArrowRight className="w-5 h-5 ml-1" />
@@ -141,14 +153,40 @@ const Integrations = () => {
               </Button>
             </div>
           </AnimateOnView>
+
+          {/* Mobile & Tablet clean non-overlapping 3D ecosystem grid */}
+          {!isDesktop && (
+            <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+              {items.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-col items-center gap-2 rounded-2xl bg-black/60 border border-white/15 p-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md"
+                >
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+                    <img
+                      src={item.src}
+                      alt={item.label}
+                      className="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(16,185,129,0.35)]"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span className="text-xs font-bold text-white/95 text-center">
+                    {item.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </Container>
 
-        {/* 8 Floating 3D Project Elements */}
-        <div className="absolute inset-0 z-10 w-full h-full pointer-events-none">
-          {items.map((item) => (
-            <Floating3DItem key={item.id} item={item} scrollYProgress={scrollYProgress} />
-          ))}
-        </div>
+        {/* Desktop: 8 Floating 3D Project Elements orbiting the headline */}
+        {isDesktop && (
+          <div className="absolute inset-0 z-10 w-full h-full pointer-events-none">
+            {items.map((item) => (
+              <Floating3DItem key={item.id} item={item} scrollYProgress={scrollYProgress} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

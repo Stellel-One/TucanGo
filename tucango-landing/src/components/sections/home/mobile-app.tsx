@@ -64,15 +64,15 @@ const MobileApp = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(0,104,55,0.28)_0%,rgba(0,0,0,0.75)_70%)]" />
       </div>
 
-      <Container className="relative z-10 flex flex-col md:flex-row justify-between items-center md:gap-10 xl:gap-16 gap-10">
-        <StaggerContainer className="flex flex-col lg:max-w-[560px]">
+      <Container className="relative z-10 flex flex-col lg:flex-row justify-between items-center lg:gap-12 xl:gap-16 gap-10">
+        <StaggerContainer className="flex flex-col lg:max-w-[560px] w-full">
           <AnimateOnView once blur className="md:mb-4 mb-2">
             <Badge variant="secondary">Bienestar Universitario · Uniamazonia</Badge>
           </AnimateOnView>
 
           <AnimateOnView once blur delay={0.15} className="md:mb-5 mb-3">
             <h2
-              className="text-3xl sm:text-4xl md:text-[48px] font-extrabold leading-[1.1] tracking-tight text-white"
+              className="text-2xl sm:text-4xl lg:text-[46px] font-extrabold leading-[1.12] tracking-tight text-white"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               Empieza hoy a viajar seguro con respaldo de Bienestar Universitario.
@@ -80,12 +80,12 @@ const MobileApp = () => {
           </AnimateOnView>
 
           <AnimateOnView once blur delay={0.25} className="md:mb-7 mb-5">
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg text-zinc-300 leading-relaxed">
               Una experiencia pensada para la comunidad de Florencia: rápida para pedir, clara para pagar y trazable en todo momento.
             </p>
           </AnimateOnView>
 
-          <StaggerContainer className="flex flex-col md:gap-5 gap-4 md:mb-10 mb-8 max-w-[500px]">
+          <StaggerContainer className="flex flex-col md:gap-5 gap-4 md:mb-10 mb-7 max-w-[500px]">
             {features.map((feature, index) => (
               <AnimateOnView
                 once
@@ -105,8 +105,8 @@ const MobileApp = () => {
             ))}
           </StaggerContainer>
 
-          <AnimateOnView once delay={0.55} className="flex flex-wrap gap-3">
-            <Button size="lg" asChild>
+          <AnimateOnView once delay={0.55} className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            <Button size="lg" className="w-full sm:w-auto" asChild>
               <a href="/login">
                 Iniciar sesión ahora
                 <ArrowRight className="w-5 h-5 ml-1" />
@@ -115,7 +115,7 @@ const MobileApp = () => {
             <Button
               size="lg"
               variant="outline"
-              className="border-white/30 text-white hover:bg-white/10 hover:text-white"
+              className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10 hover:text-white"
               asChild
             >
               <a href="/login">Crear cuenta</a>
@@ -133,7 +133,7 @@ const MobileApp = () => {
           <motion.div
             whileHover={{ scale: 1.03, rotateY: -5 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            className="w-[270px] sm:w-[320px] md:w-[350px] animate-float"
+            className="w-[230px] sm:w-[290px] lg:w-[340px] animate-float"
           >
             <img
               className="w-full h-auto object-contain drop-shadow-[0_32px_58px_rgba(16,185,129,0.40)]"

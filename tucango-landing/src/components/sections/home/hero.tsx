@@ -97,9 +97,9 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
         </StaggerContainer>
 
         {/* Expressive Animated Display Wordmark — generous pr-5 prevents italic "o" clipping */}
-        <AnimateOnView blur className="text-center max-w-4xl mx-auto lg:mb-8 md:mb-6 mb-4 overflow-visible" delay={0.15}>
+        <AnimateOnView blur className="text-center max-w-4xl mx-auto lg:mb-8 md:mb-6 mb-5 overflow-visible" delay={0.15}>
           <h1
-            className="inline-flex items-baseline justify-center select-none cursor-default text-[56px] sm:text-[74px] md:text-[90px] lg:text-[104px] font-black leading-[1.08] tracking-[-0.03em] px-4 overflow-visible"
+            className="inline-flex items-baseline justify-center select-none cursor-default text-[44px] sm:text-[68px] md:text-[86px] lg:text-[104px] font-black leading-[1.08] tracking-[-0.03em] px-2 sm:px-4 overflow-visible"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             <span className="inline-flex">
@@ -134,20 +134,20 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
         </AnimateOnView>
 
         {/* Centered 2-Button CTA Row */}
-        <StaggerContainer className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 md:mb-10">
-          <AnimateOnView delay={0.3}>
-            <Button size="lg" asChild>
+        <StaggerContainer className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8 md:mb-10 px-4 sm:px-0">
+          <AnimateOnView delay={0.3} className="w-full sm:w-auto">
+            <Button size="lg" className="w-full sm:w-auto" asChild>
               <a href="/app">
                 Abrir la App Web
                 <ArrowRight className="w-5 h-5 ml-1" />
               </a>
             </Button>
           </AnimateOnView>
-          <AnimateOnView delay={0.4}>
+          <AnimateOnView delay={0.4} className="w-full sm:w-auto">
             <Button
               size="lg"
               variant="outline"
-              className="border-white/30 text-white hover:bg-white/10 hover:text-white"
+              className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10 hover:text-white"
               asChild
             >
               <a href="https://github.com/Stellel-One/TucanGo" target="_blank" rel="noopener noreferrer">
@@ -160,14 +160,14 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
 
       {/* Dual 3D Blender Titanium Phones + Center Space for 3D Tucan Scroll */}
       <Container className="relative z-10">
-        <div className="relative flex justify-between items-center xl:gap-10 gap-6 flex-wrap lg:flex-nowrap mt-2 xl:mt-4 max-w-[1040px] mx-auto">
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:flex lg:justify-between items-center xl:gap-10 gap-8 sm:gap-6 mt-2 xl:mt-4 max-w-[1040px] mx-auto">
           {/* Left: Blender 3D Smartphone — Vista Estudiante */}
           <div className="relative z-10 mx-auto lg:mx-0">
             <AnimateOnView delay={0.45}>
               <motion.div
                 whileHover={{ scale: 1.04, rotateY: 6 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className={`relative w-[240px] sm:w-[275px] md:w-[295px] ${isMobile ? "" : "animate-float"}`}
+                className={`relative w-[220px] sm:w-[255px] md:w-[285px] lg:w-[295px] ${isMobile ? "" : "animate-float"}`}
               >
                 <img
                   src="/images/tucango/hero-phone-student-3d.png"
@@ -178,10 +178,10 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
                 />
                 <div className="mt-2 flex justify-center">
                   <span
-                    className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-emerald-400/50 px-4 py-1.5 text-[13px] font-bold tracking-wide text-white shadow-[0_8px_24px_rgba(5,150,105,0.35)] backdrop-blur-xl"
+                    className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-emerald-400/50 px-3.5 sm:px-4 py-1.5 text-xs sm:text-[13px] font-bold tracking-wide text-white shadow-[0_8px_24px_rgba(5,150,105,0.35)] backdrop-blur-xl"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                     Vista Estudiante · Pedir Tucán
                   </span>
                 </div>
@@ -195,7 +195,7 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
               <motion.div
                 whileHover={{ scale: 1.04, rotateY: -6 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className={`relative w-[240px] sm:w-[275px] md:w-[295px] ${isMobile ? "" : "animate-float-slow"}`}
+                className={`relative w-[220px] sm:w-[255px] md:w-[285px] lg:w-[295px] ${isMobile ? "" : "animate-float-slow"}`}
               >
                 <img
                   src="/images/tucango/hero-phone-tucan-3d.png"
@@ -206,10 +206,10 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
                 />
                 <div className="mt-2 flex justify-center">
                   <span
-                    className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-red-400/50 px-4 py-1.5 text-[13px] font-bold tracking-wide text-white shadow-[0_8px_24px_rgba(227,6,19,0.35)] backdrop-blur-xl"
+                    className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-red-400/50 px-3.5 sm:px-4 py-1.5 text-xs sm:text-[13px] font-bold tracking-wide text-white shadow-[0_8px_24px_rgba(227,6,19,0.35)] backdrop-blur-xl"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
-                    <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
+                    <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse shrink-0" />
                     Vista Tucán · Solicitud Entrante
                   </span>
                 </div>
@@ -219,7 +219,7 @@ const Hero = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }) =>
         </div>
 
         {/* Campus location indicator */}
-        <div className="mt-6 flex items-center justify-center gap-2 text-xs font-medium text-white/65">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-white/65 text-center px-2">
           <MapPin className="w-3.5 h-3.5 text-emerald-400" />
           <span>{florenciaSlides[slideIndex].label}</span>
           <div className="ml-2 flex items-center gap-1.5">

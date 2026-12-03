@@ -13,7 +13,7 @@ const CoreFeatures = () => {
           once
           y={40}
           delay={0.15}
-          className="rounded-3xl md:rounded-[36px] p-7 md:p-12 lg:p-16 overflow-hidden bg-black md:min-h-[600px] relative grid lg:grid-cols-12 items-center gap-8 border border-emerald-500/25 shadow-2xl"
+          className="rounded-2xl sm:rounded-3xl md:rounded-[36px] p-5 sm:p-8 md:p-12 lg:p-16 overflow-hidden bg-black md:min-h-[560px] lg:min-h-[600px] relative grid lg:grid-cols-12 items-center gap-8 border border-emerald-500/25 shadow-2xl"
         >
           {/* Real Florencia Mapbox Background */}
           <div className="absolute inset-0 z-0 pointer-events-none">
@@ -38,19 +38,19 @@ const CoreFeatures = () => {
               </AnimateOnView>
               <AnimateOnView once blur delay={0.2}>
                 <h2
-                  className="text-3xl sm:text-4xl md:text-[46px] font-extrabold text-white leading-[1.12] tracking-tight mb-5 max-w-[560px]"
+                  className="text-2xl sm:text-4xl md:text-[46px] font-extrabold text-white leading-[1.12] tracking-tight mb-4 sm:mb-5 max-w-[560px]"
                   style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                 >
                   Llegada segura confirmada en cada viaje.
                 </h2>
               </AnimateOnView>
               <AnimateOnView once delay={0.3} blur>
-                <p className="text-base sm:text-lg md:text-xl text-zinc-200 mb-7 leading-relaxed max-w-[560px]">
+                <p className="text-sm sm:text-lg md:text-xl text-zinc-200 mb-6 sm:mb-7 leading-relaxed max-w-[560px]">
                   Desde que solicitas tu Tucán hasta que llegas a tu destino, validamos cada etapa: identidad del conductor, ruta real por Florencia, pago claro y calificación mutua de 1.0 a 5.0.
                 </p>
               </AnimateOnView>
 
-              <AnimateOnView once delay={0.38} className="grid sm:grid-cols-2 gap-3 mb-8 max-w-[540px]">
+              <AnimateOnView once delay={0.38} className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-7 sm:mb-8 w-full max-w-[540px]">
                 <div className="flex items-center gap-2.5 rounded-xl bg-white/10 border border-white/15 px-4 py-3 backdrop-blur-md">
                   <KeyRound className="w-5 h-5 text-emerald-400 shrink-0" />
                   <span className="text-sm font-semibold text-white">PIN de abordaje de 4 dígitos</span>
@@ -89,7 +89,7 @@ const CoreFeatures = () => {
             <img
               src="/images/tucango/tucan-moto-llegada-clean.png"
               alt="Llegada segura confirmada TucanGo"
-              className="w-[310px] sm:w-[400px] md:w-[450px] lg:w-[500px] max-w-full h-auto object-contain animate-float-slow drop-shadow-[0_28px_48px_rgba(16,185,129,0.45)]"
+              className="w-[230px] sm:w-[340px] md:w-[420px] lg:w-[490px] max-w-full h-auto object-contain animate-float-slow drop-shadow-[0_28px_48px_rgba(16,185,129,0.45)]"
               loading="lazy"
             />
           </AnimateOnView>

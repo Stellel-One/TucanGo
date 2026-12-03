@@ -62,7 +62,7 @@ const BusinessAccount = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="w-full grid grid-cols-1 md:grid-cols-3 gap-2 p-1.5 bg-[#F5F5F7] rounded-[18px]"
+            className="w-full grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 bg-[#F5F5F7] rounded-[18px]"
           >
             {tabs.map((tab, index) => {
               const isActive = activeTab === index;
@@ -71,7 +71,7 @@ const BusinessAccount = () => {
                   key={index}
                   onClick={() => setActiveTab(index)}
                   className={`
-                    flex items-center gap-4 p-3 rounded-[14px] transition-all duration-300 w-full justify-start
+                    flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-[14px] transition-all duration-300 w-full justify-start text-left
                     ${
                       isActive
                         ? "bg-white shadow-sm text-zinc-950 font-semibold"
@@ -79,10 +79,10 @@ const BusinessAccount = () => {
                     }
                   `}
                 >
-                  <div className="shrink-0 w-10 h-10">
+                  <div className="shrink-0 w-9 h-9 sm:w-10 sm:h-10">
                     <img src={tab.icon} alt={tab.title} width="40" height="40" loading="lazy" />
                   </div>
-                  <span className="font-semibold text-base">{tab.title}</span>
+                  <span className="font-semibold text-sm sm:text-base">{tab.title}</span>
                 </button>
               );
             })}
@@ -90,9 +90,9 @@ const BusinessAccount = () => {
         </div>
 
         {/* Main Content Section */}
-        <div className="flex flex-col md:flex-row justify-between md:items-center gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-8 lg:gap-16">
           {/* Left Side - Text Content */}
-          <div className="flex flex-col md:max-w-[400px]">
+          <div className="flex flex-col lg:max-w-[420px]">
             <AnimatePresence mode="wait">
               <StaggerContainer key={activeTab} className="flex flex-col">
                 <AnimateOnView once blur className="md:mb-4 mb-2">
@@ -103,7 +103,7 @@ const BusinessAccount = () => {
 
                 <AnimateOnView once blur delay={0.15}>
                   <h2
-                    className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 md:mb-5 mb-3 leading-[1.15]"
+                    className="text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 md:mb-5 mb-3 leading-[1.15]"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
                     {tabs[activeTab].heading}
@@ -111,13 +111,13 @@ const BusinessAccount = () => {
                 </AnimateOnView>
 
                 <AnimateOnView once blur delay={0.25}>
-                  <p className="text-base sm:text-lg text-zinc-700 font-medium md:mb-8 mb-5 leading-relaxed">
+                  <p className="text-sm sm:text-base md:text-lg text-zinc-700 font-medium md:mb-8 mb-5 leading-relaxed">
                     {tabs[activeTab].description}
                   </p>
                 </AnimateOnView>
 
                 <AnimateOnView once delay={0.35}>
-                  <Button size="lg" asChild>
+                  <Button size="lg" className="w-full sm:w-auto" asChild>
                     <a href="/app">
                       Probar en TucanGo
                       <ArrowRight className="w-5 h-5" />
@@ -129,7 +129,7 @@ const BusinessAccount = () => {
           </div>
 
           {/* Right Side - 3D Clay Character Showcase over Uniamazonia Campus Background */}
-          <div className="relative flex items-center justify-center md:min-h-[500px] min-h-[380px] p-8 max-w-[691px] w-full rounded-[32px] overflow-hidden border border-emerald-500/25 shadow-xl bg-zinc-950">
+          <div className="relative flex items-center justify-center min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] p-5 sm:p-8 max-w-[691px] w-full mx-auto lg:mx-0 rounded-2xl sm:rounded-[32px] overflow-hidden border border-emerald-500/25 shadow-xl bg-zinc-950">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`bg-${activeTab}`}
@@ -160,7 +160,7 @@ const BusinessAccount = () => {
                 <img
                   src={tabs[activeTab].image}
                   alt={tabs[activeTab].imageAlt}
-                  className="max-h-[380px] w-auto object-contain animate-float drop-shadow-[0_26px_42px_rgba(0,0,0,0.55)]"
+                  className="max-h-[240px] sm:max-h-[320px] lg:max-h-[380px] w-auto object-contain animate-float drop-shadow-[0_26px_42px_rgba(0,0,0,0.55)]"
                 />
               </motion.div>
             </AnimatePresence>

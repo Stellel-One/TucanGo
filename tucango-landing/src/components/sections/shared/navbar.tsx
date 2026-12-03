@@ -54,14 +54,17 @@ const Navbar = () => {
           <img src="/images/common/logo.svg" alt="TucanGo" className="h-10 md:h-11 w-auto" />
         </a>
 
-        {/* Mobile Menu */}
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* Mobile Menu (< sm) */}
+        <div className="flex items-center gap-2 sm:hidden">
+          <Button asChild size="sm" className="h-9 px-3.5 text-xs">
+            <a href="/login">Entrar</a>
+          </Button>
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <button
                 type="button"
                 aria-label="Abrir menú"
-                className="cursor-pointer lg:hidden text-white h-11 w-11 flex items-center justify-center"
+                className="cursor-pointer sm:hidden text-white h-10 w-10 flex items-center justify-center"
               >
                 <Menu className="w-6 h-6" />
               </button>
@@ -109,8 +112,8 @@ const Navbar = () => {
           </Sheet>
         </div>
 
-        {/* Desktop Auth Buttons */}
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+        {/* Tablet & Desktop Auth Buttons (sm+) */}
+        <div className="hidden sm:flex items-center gap-2.5 shrink-0">
           <Button
             asChild
             variant="outline"

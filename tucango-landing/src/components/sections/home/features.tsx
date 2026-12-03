@@ -127,27 +127,27 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
             Así funciona TucanGo
           </span>
           <h2
-            className="text-[34px] sm:text-[42px] md:text-[50px] font-extrabold leading-[1.1] tracking-tight text-zinc-950"
+            className="text-[30px] sm:text-[40px] md:text-[50px] font-extrabold leading-[1.15] tracking-tight text-zinc-950 overflow-visible"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             Tu viaje seguro en{" "}
-            <span className="italic bg-gradient-to-r from-[#006837] via-[#059669] to-[#E30613] bg-clip-text text-transparent">
+            <span className="inline-block italic pr-3 pb-1 bg-gradient-to-r from-[#006837] via-[#059669] to-[#E30613] bg-clip-text text-transparent">
               4 pasos
             </span>
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-zinc-700 font-medium">
+          <p className="mt-3 text-sm sm:text-base md:text-lg text-zinc-700 font-medium px-2">
             Desde que pides tu Tucán hasta que llegas a tu destino, cada segundo queda verificado.
           </p>
         </AnimateOnView>
 
         {/* 5-Card Grid with LARGE 3D Clay Models & High-Contrast Typography */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-6 lg:grid-cols-5 gap-5 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 relative">
           {items.map((item, index) => {
             if (item.type === "scroll-center") {
               return (
                 <div
                   key={item.id}
-                  className="w-full lg:col-span-1 sm:col-span-2 col-span-1 relative z-20"
+                  className="w-full col-span-1 sm:col-span-2 lg:col-span-1 relative z-20"
                 >
                   <Card className="h-full flex flex-col justify-between rounded-2xl overflow-visible bg-gradient-to-b from-emerald-50 via-white to-emerald-50/60 border-2 border-emerald-400/70 shadow-md">
                     <CardContent className="h-full flex flex-col items-center justify-between p-5 overflow-visible text-center">
@@ -156,7 +156,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
                       </span>
                       <div
                         ref={lottieContainerRef}
-                        className="w-44 h-44 lg:w-full lg:h-48 my-2 relative flex items-center justify-center"
+                        className="w-40 h-40 sm:w-44 sm:h-44 lg:w-full lg:h-48 my-2 relative flex items-center justify-center"
                       >
                         <motion.div
                           initial={{ opacity: 0 }}
@@ -189,9 +189,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
                 once
                 y={40}
                 delay={index * 0.08}
-                className={`relative z-10 ${
-                  index < 2 ? "lg:col-span-1 sm:col-span-2 col-span-1" : "lg:col-span-1 sm:col-span-3 col-span-1"
-                }`}
+                className="relative z-10 col-span-1"
               >
                 <Card className="h-full flex flex-col justify-between rounded-2xl hover-lift bg-white border border-zinc-200/90 shadow-sm">
                   <CardContent className="h-full flex flex-col justify-between p-5 text-center">
@@ -200,7 +198,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
                         {item.step}
                       </span>
                     </div>
-                    <div className="w-full h-44 sm:h-48 flex items-center justify-center my-1">
+                    <div className="w-full h-40 sm:h-44 lg:h-48 flex items-center justify-center my-1">
                       <img
                         src={item.image}
                         alt={item.imageAlt}
