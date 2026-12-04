@@ -221,8 +221,33 @@ export class Motorista extends Persona {
     return true;
   }
 
+  /**
+   * Retorna la motocicleta actualmente activa del motorista.
+   *
+   * @returns instancia de {@link Moto} activa o `undefined` si no tiene ninguna.
+   */
   public obtenerMotoActiva(): Moto | undefined {
     return this._motos.find((m) => m.activa);
+  }
+
+  /**
+   * Elimina una motocicleta de la flota del motorista por su placa.
+   * Si era la moto activa y quedan otras, activa automáticamente la primera disponible.
+   *
+   * @param placa placa del vehículo a eliminar.
+   * @returns `true` si existía y fue eliminada; `false` en caso contrario.
+   */
+  public eliminarMoto(placa: string): boolean {
+    if (!placa || !placa.trim()) return false;
+    const norm = placa.trim().toUpperCase();
+    const idx = this._motos.findIndex((m) => m.placa.toUpperCase() === norm);
+    if (idx < 0) return false;
+    const eraActiva = this._motos[idx].activa;
+    this._motos.splice(idx, 1);
+    if (eraActiva && this._motos.length > 0) {
+      this._motos[0].activa = true;
+    }
+    return true;
   }
 
   public actualizarPerfil(datos: {

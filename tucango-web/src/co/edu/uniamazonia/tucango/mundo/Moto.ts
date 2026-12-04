@@ -1,5 +1,9 @@
 import { ValidacionError } from "./ErroresAuth.ts";
 
+/**
+ * Entidad que modela una motocicleta de la flota de un motorista ("Tucán").
+ * Protege invariantes de placa, cilindraje positivo y vigencia del SOAT.
+ */
 export class Moto {
   private _placa: string;
   private _marca: string;

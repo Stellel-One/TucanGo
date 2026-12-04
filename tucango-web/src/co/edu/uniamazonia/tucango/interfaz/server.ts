@@ -1870,6 +1870,20 @@ export function crearServidor(
         });
         return;
       }
+
+      if (pathname === "/api/viajes/ticket" && req.method === "GET") {
+        const auth = requerirSesion(req, res, facade);
+        if (!auth) return;
+        const codigo = (url.searchParams.get("codigo") || "").trim();
+        if (!codigo) {
+          sendJson(res, 422, { error: "El parámetro 'codigo' es obligatorio." });
+          return;
+        }
+        if (!verificarPropiedadViaje(res, facade, auth, codigo, "participante")) return;
+        const ticket = facade.generarTicketDigitalViaje(codigo);
+        sendJson(res, 200, ticket);
+        return;
+      }
     } catch (err: any) {
       if (err instanceof AuthError) {
         sendJson(res, err.statusHttp, { error: err.message });

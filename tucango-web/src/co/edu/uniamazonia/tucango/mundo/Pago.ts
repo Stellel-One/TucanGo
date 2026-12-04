@@ -1,4 +1,7 @@
 import { ValidacionError } from "./ErroresAuth.ts";
+import type { IGenerableTicket } from "./IGenerableTicket.ts";
+
+/** Métodos de pago aceptados en TucanGo. */
 export const MetodoPago = {
   EFECTIVO: "EFECTIVO",
   NEQUI: "NEQUI",
@@ -15,7 +18,11 @@ export const EstadoPago = {
 
 export type EstadoPago = (typeof EstadoPago)[keyof typeof EstadoPago];
 
-export class Pago {
+/**
+ * Entidad que encapsula la liquidación y estado de pago de un viaje.
+ * Implementa {@link IGenerableTicket} para emitir comprobantes digitales.
+ */
+export class Pago implements IGenerableTicket {
   private _monto: number;
   private _metodo: MetodoPago;
   private _estado: EstadoPago;
@@ -54,8 +61,28 @@ export class Pago {
     this._fechaPago = new Date();
   }
 
+  /** Cancela el pago asociado al viaje. */
   public cancelar(): void {
     this._estado = EstadoPago.CANCELADO;
+  }
+
+  /**
+   * Genera el comprobante digital del pago con monto, método, estado y fecha.
+   *
+   * @returns ticket digital formateado en texto.
+   */
+  public generarTicketDigital(): string {
+    const fecha = this._fechaPago ? this._fechaPago.toISOString().replace("T", " ").slice(0, 16) : "Pendiente";
+    return [
+      "==========================================",
+      "      COMPROBANTE DIGITAL DE PAGO         ",
+      "==========================================",
+      ` Monto      : $${Math.round(this._monto).toLocaleString("es-CO")} COP`,
+      ` Método     : ${this._metodo}`,
+      ` Estado     : ${this._estado}`,
+      ` Fecha pago : ${fecha}`,
+      "=========================================="
+    ].join("\n");
   }
 
   public static reconstruir(

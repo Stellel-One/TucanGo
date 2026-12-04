@@ -1,5 +1,9 @@
 import { Persona } from "./Persona.ts";
 
+/**
+ * Modela a un administrador o auditor institucional del ecosistema TucanGo.
+ * Hereda de {@link Persona} y sobrescribe su perfil y rol operativo.
+ */
 export class Administrador extends Persona {
   private _cargo: string;
 

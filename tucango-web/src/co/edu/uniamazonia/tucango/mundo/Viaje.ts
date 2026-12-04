@@ -13,6 +13,7 @@ import {
   EstadoCancelado
 } from "./EstadoViaje.ts";
 import { type EstrategiaTarifa, TarifaEstudiantilFija } from "./EstrategiaTarifa.ts";
+import type { IGenerableTicket } from "./IGenerableTicket.ts";
 
 export type EtapaTracking =
   | "BUSCANDO"
@@ -29,7 +30,12 @@ function generarPinSeguridad(): string {
   return String(randomInt(1000, 10000));
 }
 
-export class Viaje {
+/**
+ * Entidad central del dominio que modela un trayecto universitario en TucanGo.
+ * Integra el patrón State ({@link EstadoViaje}), Strategy ({@link EstrategiaTarifa})
+ * e implementa {@link IGenerableTicket} para emitir tickets digitales verificables.
+ */
+export class Viaje implements IGenerableTicket {
   private _codigoViaje: string;
   private _origen: string;
   private _destino: string;
@@ -268,6 +274,54 @@ export class Viaje {
       throw new ValidacionError("El viaje ya cuenta con las calificaciones del estudiante y del motorista.");
     }
     this._calificaciones.push(calificacion);
+  }
+
+  /**
+   * Calcula el promedio de las calificaciones registradas en el viaje.
+   *
+   * @returns promedio en `[1.0, 5.0]`, o `0` si aún no tiene calificaciones.
+   */
+  public calcularPromedioCalificaciones(): number {
+    if (this._calificaciones.length === 0) return 0;
+    const suma = this._calificaciones.reduce((acc, c) => acc + c.puntuacion, 0);
+    return Number((suma / this._calificaciones.length).toFixed(2));
+  }
+
+  /**
+   * Emite el ticket digital consolidado del viaje con datos verificables de seguridad y pago.
+   *
+   * @returns comprobante digital formateado.
+   */
+  public generarTicketDigital(): string {
+    const motoActiva = this._motorista?.obtenerMotoActiva();
+    const infoConductor = this._motorista
+      ? `${this._motorista.nombre}${motoActiva ? ` · Placa ${motoActiva.placa}` : ""}`
+      : "Por asignar";
+    const infoCalif =
+      this._calificaciones.length > 0
+        ? `${this.calcularPromedioCalificaciones().toFixed(2)} / 5.0 (${this._calificaciones.length})`
+        : "Sin calificaciones";
+    const fecha = this._fechaCreacion.toISOString().replace("T", " ").slice(0, 16);
+    return [
+      "==========================================",
+      "     TUCANGO · TICKET DIGITAL DE VIAJE    ",
+      "     Universidad de la Amazonia           ",
+      "==========================================",
+      ` Código     : ${this._codigoViaje}`,
+      ` Fecha/Hora : ${fecha}`,
+      ` Estudiante : ${this._estudiante.nombre}`,
+      ` Tucán      : ${infoConductor}`,
+      ` Origen     : ${this._origen}`,
+      ` Destino    : ${this._destino}`,
+      ` Distancia  : ${this._distanciaKm.toFixed(2)} km`,
+      ` Estrategia : ${this._estrategiaTarifa.nombre}`,
+      ` Tarifa     : $${Math.round(this._tarifa).toLocaleString("es-CO")} COP`,
+      ` Estado     : ${this._estado.nombre}`,
+      ` Pago       : ${this._pago.metodo} (${this._pago.estado})`,
+      ` Llegada OK : ${this._llegadaSeguraConfirmada ? "Confirmada" : "Pendiente"}`,
+      ` Calificac. : ${infoCalif}`,
+      "=========================================="
+    ].join("\n");
   }
 
   public static reconstruir(params: {

@@ -1,4 +1,7 @@
 import { ValidacionError } from "./ErroresAuth.ts";
+/**
+ * Entidad que representa una evaluación de servicio en escala cerrada `[1.0, 5.0]`.
+ */
 export class Calificacion {
   private _puntuacion: number;
   private _comentario: string;

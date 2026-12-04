@@ -1,159 +1,189 @@
-@startuml TucanGo_v5_0
+@startuml TucanGo_UML_v2_Definitivo
 skinparam classAttributeIconSize 0
-skinparam style strictuml
-skinparam handwritten false
-skinparam monochrome false
+skinparam shadowing false
+skinparam roundcorner 8
 skinparam packageStyle rectangle
+skinparam backgroundColor #FFFFFF
+skinparam class {
+  BackgroundColor #FAFAFA
+  BorderColor #0F6B36
+  ArrowColor #1E293B
+  FontName "Segoe UI"
+}
 
-title TucanGo — Diagrama de Clases UML v5.0 (Lógica y Algoritmos II)
+title TucanGo — Diagrama de Clases UML v2.0 (Sustentación Final · Uniamazonia)
 
-' ==========================================
-' ENUMERACIONES
-' ==========================================
-enum EstadoViaje {
+package "co.edu.uniamazonia.logica2.mundo" {
+
+  enum EstadoViaje {
     SOLICITADO
     ACEPTADO
     EN_CURSO
     FINALIZADO
     CANCELADO
-}
+  }
 
-enum MetodoPago {
+  enum MetodoPago {
     EFECTIVO
     NEQUI
-}
+  }
 
-enum EstadoPago {
+  enum EstadoPago {
     PENDIENTE
     PAGADO_REPORTADO
     CONFIRMADO_RECIBIDO
-}
+  }
 
-enum RolAdmin {
+  enum RolAdmin {
     DESARROLLADOR
     BIENESTAR_UNIVERSITARIO
-}
+  }
 
-' ==========================================
-' JERARQUÍA DE PERSONAS (ENTIDAD BASE ABSTRACTA)
-' ==========================================
-abstract class Persona {
-    # identificacion : String
-    # nombre : String
-    # telefono : String
-    # correoInstitucional : String
-    + obtenerIdentificacion() : String
-    + obtenerNombreCompleto() : String
-}
+  interface IGenerableTicket {
+    + generarTicketDigital() : String
+  }
 
-class Estudiante {
+  abstract class Persona {
+    - identificacion : String
+    - nombre : String
+    - telefono : String
+    - correoInstitucional : String
+    + {abstract} obtenerRolDescriptivo() : String
+    + {abstract} obtenerResumenPerfil() : String
+  }
+
+  class Estudiante {
     - codigoEstudiantil : String
-    + solicitarViaje(origen: String, destino: String) : Boolean
-    + marcarLlegadaSegura(codigoViaje: String) : Boolean
-}
+    + solicitarViaje(origen: String, destino: String, tarifa: double) : Viaje
+    + registrarViajeSolicitado(viaje: Viaje) : boolean
+    + marcarLlegadaSegura(codigoViaje: String) : boolean
+    + eliminarViajeSolicitado(codigoViaje: String) : boolean
+    + obtenerRolDescriptivo() : String
+    + obtenerResumenPerfil() : String
+  }
 
-class Motorista {
-    - disponible : Boolean
-    + aceptarViaje(codigoViaje: String) : Boolean
-    + registrarDisponibilidad(estado: Boolean) : Void
-    + registrarMoto(moto: Moto) : Void
-    + seleccionarMotoActiva(placa: String) : Boolean
-    + verificarDocumentos() : Boolean
-}
+  class Motorista {
+    - disponible : boolean
+    + registrarMoto(moto: Moto) : boolean
+    + eliminarMoto(placa: String) : boolean
+    + seleccionarMotoActiva(placa: String) : boolean
+    + obtenerMotoActiva() : Moto
+    + verificarDocumentos() : boolean
+    + aceptarViaje(viaje: Viaje) : boolean
+    + obtenerRolDescriptivo() : String
+    + obtenerResumenPerfil() : String
+  }
 
-class Administrador {
+  class Administrador {
     - rol : RolAdmin
-    + consultarReportesDemanda() : Void
-    + gestionarUsuarios() : Void
-}
+    + consultarReportesDemanda(servicioReportes: ServicioReportes, usuarios: ArrayList<Persona>) : String
+    + generarResumenAuditoria(usuarios: ArrayList<Persona>) : String
+    + obtenerRolDescriptivo() : String
+    + obtenerResumenPerfil() : String
+  }
 
-' ==========================================
-' MÓDULO VEHÍCULO (SEPARACIÓN SRP Y FLOTA)
-' ==========================================
-class Moto {
+  class Moto {
     - placa : String
     - marca : String
     - modelo : String
-    - cilindraje : Integer
-    - soatVigente : Boolean
+    - cilindraje : int
+    - soatVigente : boolean
     - numeroSoat : String
-    - activa : Boolean
-    + validarSoat() : Boolean
-}
+    - activa : boolean
+    + validarSoatVigente() : boolean
+  }
 
-' ==========================================
-' SERVICIOS (SEPARACIÓN DE RESPONSABILIDADES)
-' ==========================================
-class ServicioAutenticacion {
-    + registrarse(persona: Persona, clave: String) : Boolean
-    + iniciarSesion(correo: String, clave: String) : Boolean
-    + cerrarSesion(identificacion: String) : Void
-}
-
-class ServicioReportes {
-    + obtenerDestinosMasFrecuentes(limite: Integer) : List
-    + consultarViajesPorDestino(destino: String) : List
-    + calcularPorcentajePorSector(sector: String) : Double
-}
-
-' ==========================================
-' NÚCLEO TRANSACCIONAL (VIAJE)
-' ==========================================
-class Viaje {
+  class Viaje {
     - codigoViaje : String
     - origen : String
     - destino : String
-    - tarifa : Double
+    - tarifa : double
     - estado : EstadoViaje
     - fechaHora : String
-    + calcularTarifa() : Double
-    + iniciarViaje() : Void
-    + finalizarViaje() : Void
-    + cancelarViaje() : Void
-}
+    + aceptarViaje() : boolean
+    + iniciarViaje() : boolean
+    + finalizarViaje() : boolean
+    + cancelarViaje() : boolean
+    + agregarCalificacion(calificacion: Calificacion) : boolean
+    + calcularPromedioCalificaciones() : double
+    + generarTicketDigital() : String
+  }
 
-' ==========================================
-' PAGOS (FLUJO MUTUO SIN COMPROBANTE)
-' ==========================================
-class Pago {
-    - valor : Double
+  class Pago {
+    - valor : double
     - metodo : MetodoPago
     - estado : EstadoPago
-    - pagadoPorEstudiante : Boolean
-    - confirmadoPorMotorista : Boolean
+    - pagadoPorEstudiante : boolean
+    - confirmadoPorMotorista : boolean
     - fechaHora : String
-    + reportarPagoEstudiante(metodo: MetodoPago) : Void
-    + confirmarRecepcionMotorista() : Boolean
-}
+    + registrarPagoEstudiante() : boolean
+    + confirmarRecepcionMotorista() : boolean
+    + generarTicketDigital() : String
+  }
 
-' ==========================================
-' CALIFICACIÓN BIDIRECCIONAL
-' ==========================================
-class Calificacion {
-    - puntaje : Double
+  class Calificacion {
+    - puntaje : double
     - comentario : String
     - rolEmisor : String
     - fechaHora : String
-    + registrarCalificacion(puntaje: Double, comentario: String, emisor: String) : Void
-    + obtenerPuntaje() : Double
+    + validarPuntaje(puntaje: double) : boolean
+  }
+
+  class ServicioAutenticacion {
+    - credenciales : Map<String, String>
+    + registrarse(persona: Persona, password: String) : boolean
+    + iniciarSesion(correo: String, password: String) : Persona
+    + cerrarSesion(identificacion: String) : boolean
+    + estaAutenticado(identificacion: String) : boolean
+    + buscarPorIdentificacion(identificacion: String) : Persona
+    + eliminarUsuario(identificacion: String) : boolean
+    + obtenerMotoristasDisponibles() : ArrayList<Motorista>
+    + listarPerfilesPolimorficos() : ArrayList<String>
+  }
+
+  class ServicioReportes {
+    + registrarViaje(viaje: Viaje) : boolean
+    + eliminarViaje(codigoViaje: String) : boolean
+    + buscarViajePorCodigo(codigoViaje: String) : Viaje
+    + consultarViajesPorDestino(destino: String) : ArrayList<Viaje>
+    + obtenerTopDestinosFrecuentes() : ArrayList<String>
+    + calcularPorcentajeDemandaSector(sector: String) : double
+    + calcularTotalRecaudado() : double
+    + calcularTarifaPromedio() : double
+    + calcularPromedioGeneralCalificaciones() : double
+    + generarReporteConsolidado(usuarios: ArrayList<Persona>) : String
+  }
+
+  ' Herencia (Es-Un)
+  Persona <|-- Estudiante
+  Persona <|-- Motorista
+  Persona <|-- Administrador
+
+  ' Realización de Interfaz
+  IGenerableTicket <|.. Viaje
+  IGenerableTicket <|.. Pago
+
+  ' Asociaciones con multiplicidades exactas (sin redundancia gráfica)
+  Motorista "1" --> "1..*" Moto : registra / conduce >
+  Estudiante "1" --> "0..*" Viaje : solicita >
+  Motorista "1" --> "0..*" Viaje : atiende >
+  Viaje "1" --> "0..1" Pago : liquidaCon >
+  Viaje "1" --> "0..2" Calificacion : evaluadoEn >
+  ServicioAutenticacion "1" --> "0..*" Persona : gestiona >
+  ServicioReportes "1" --> "0..*" Viaje : analiza >
+  Administrador ..> ServicioReportes : consulta >
 }
 
-' ==========================================
-' RELACIONES Y GENERALIZACIÓN
-' ==========================================
-Persona <|-- Estudiante : Generalización (Es-Una)
-Persona <|-- Motorista : Generalización (Es-Una)
-Persona <|-- Administrador : Generalización (Es-Una)
+package "co.edu.uniamazonia.logica2.interfaz" {
+  class InterfazTucanGo {
+    - scanner : Scanner
+    + {static} main(args: String[]) : void
+    + ejecutar() : void
+  }
 
-Motorista "1" --> "1..*" Moto : registra / conduce >
-ServicioAutenticacion ..> Persona : gestiona >
-Administrador "1" ..> ServicioReportes : consulta >
-ServicioReportes ..> Viaje : analiza >
-
-Estudiante "1" --> "0..*" Viaje : solicita >
-Motorista  "1" --> "0..*" Viaje : atiende >
-
-Viaje "1" --> "1"    Pago : liquidaCon >
-Viaje "1" --> "0..2" Calificacion : evaluadoEn (bidireccional) >
+  InterfazTucanGo "1" --> "1" ServicioAutenticacion : autenticaCon >
+  InterfazTucanGo "1" --> "1" ServicioReportes : reportaCon >
+  InterfazTucanGo "1" --> "0..1" Persona : sesionActiva >
+}
 
 @enduml

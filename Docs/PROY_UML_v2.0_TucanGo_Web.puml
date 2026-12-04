@@ -1,0 +1,229 @@
+@startuml TucanGo_Web_UML_v2_Definitivo
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam packageStyle rectangle
+skinparam backgroundColor #FFFFFF
+skinparam class {
+  BackgroundColor #FAFAFA
+  BorderColor #0F6B36
+  ArrowColor #1E293B
+  FontName "Segoe UI"
+}
+
+title TucanGo Web — Diagrama de Clases UML v2.0 (100% Fiel a tucango-web · Uniamazonia)
+
+package "co.edu.uniamazonia.tucango.mundo" {
+
+  interface IGenerableTicket {
+    + generarTicketDigital() : string
+  }
+
+  interface EstadoViaje {
+    + nombre : string
+    + aceptar(viaje: Viaje, motorista: Motorista) : void
+    + iniciar(viaje: Viaje, pin?: string) : void
+    + finalizar(viaje: Viaje) : void
+    + cancelar(viaje: Viaje, motivo: string) : void
+  }
+
+  class EstadoSolicitado
+  class EstadoAceptado
+  class EstadoEnCurso
+  class EstadoFinalizado
+  class EstadoCancelado
+
+  interface EstrategiaTarifa {
+    + nombre : string
+    + descripcion : string
+    + calcular(distanciaKm: number) : number
+  }
+
+  class TarifaEstudiantilFija
+  class TarifaPorKilometro
+  class TarifaDinamicaLluvia
+  class TarifaNocturna
+
+  interface SistemaRepository {
+    + cargar() : EstadoSistemaSnapshot
+    + guardar(snapshot: EstadoSistemaSnapshot) : void
+  }
+
+  class SqliteSistemaRepository {
+    - _dbPath : string
+    + cargar() : EstadoSistemaSnapshot
+    + guardar(snapshot: EstadoSistemaSnapshot) : void
+  }
+
+  class EventBus {
+    - _suscriptores : Set<ListenerEventoDominio>
+    + suscribir(listener: ListenerEventoDominio) : Function
+    + publicar(evento: EventoDominio) : void
+  }
+
+  class Coordenada {
+    - _latitud : number
+    - _longitud : number
+    + distanciaHaciaKm(otra: Coordenada) : number
+    + rumboHacia(otra: Coordenada) : number
+  }
+
+  class SectorCampus {
+    - _id : string
+    - _nombre : string
+    - _zona : string
+  }
+
+  abstract class Persona {
+    - _identificacion : string
+    - _nombre : string
+    - _telefono : string
+    - _correoInstitucional : string
+    - _usuario : string
+    + {abstract} obtenerRolApp() : string
+    + {abstract} construirDetalle() : string
+    + construirResumenSesion() : object
+  }
+
+  class Estudiante {
+    - _codigoEstudiantil : string
+    - _carrera : string
+    - _barrioResidencia : string
+    + guardarUbicacionFrecuente(ubicacion: UbicacionFrecuente) : void
+    + eliminarUbicacionFrecuente(id: string) : boolean
+    + obtenerRolApp() : string
+    + construirDetalle() : string
+  }
+
+  class Motorista {
+    - _disponible : boolean
+    - _estadoAprobacion : EstadoAprobacionTucan
+    - _direccionGrados : number
+    + registrarMoto(moto: Moto) : void
+    + seleccionarMotoActiva(placa: string) : boolean
+    + obtenerMotoActiva() : Moto
+    + eliminarMoto(placa: string) : boolean
+    + actualizarUbicacion(coord: Coordenada, grados?: number) : void
+    + obtenerRolApp() : string
+    + construirDetalle() : string
+  }
+
+  class Administrador {
+    - _cargo : string
+    + esAuditorSoloLectura() : boolean
+    + obtenerRolApp() : string
+    + construirDetalle() : string
+  }
+
+  class Moto {
+    - _placa : string
+    - _marca : string
+    - _modelo : string
+    - _cilindraje : number
+    - _activa : boolean
+    - _soatVigente : boolean
+    - _numeroSoat : string
+  }
+
+  class Viaje {
+    - _codigoViaje : string
+    - _origen : string
+    - _destino : string
+    - _distanciaKm : number
+    - _tarifa : number
+    - _pinSeguridad : string
+    - _llegadaSeguraConfirmada : boolean
+    + aceptar(motorista: Motorista) : void
+    + iniciar(pin?: string) : void
+    + finalizar() : void
+    + cancelar(motivo: string) : void
+    + confirmarLlegadaSegura() : void
+    + agregarCalificacion(calificacion: Calificacion) : void
+    + calcularPromedioCalificaciones() : number
+    + generarTicketDigital() : string
+  }
+
+  class Pago {
+    - _monto : number
+    - _metodo : MetodoPago
+    - _estado : EstadoPago
+    - _fechaPago : Date
+    + procesarPago() : void
+    + cancelar() : void
+    + generarTicketDigital() : string
+  }
+
+  class Calificacion {
+    - _puntuacion : number
+    - _comentario : string
+    - _autorIdentificacion : string
+  }
+
+  class TucanGoFacade {
+    - _contadorViajes : number
+    + iniciarSesion(identificador: string, password?: string) : Promise
+    + registrarEstudiante(est: Estudiante) : void
+    + registrarMotorista(mot: Motorista) : void
+    + solicitarViaje(estId: string, origen: string, destino: string, km: number) : Viaje
+    + aceptarViaje(codigo: string, motId: string) : Viaje
+    + iniciarViaje(codigo: string, pin?: string) : Viaje
+    + finalizarViaje(codigo: string) : Viaje
+    + cancelarViaje(codigo: string, motivo: string) : Viaje
+    + calificarViaje(codigo: string, punt: number, com: string, autorId: string) : Viaje
+    + generarTicketDigitalViaje(codigo: string) : object
+    + eliminarViaje(codigo: string) : boolean
+    + obtenerMetricas() : MetricasDTO
+    + obtenerAnaliticaAdmin() : object
+  }
+
+  ' Herencia Persona
+  Persona <|-- Estudiante
+  Persona <|-- Motorista
+  Persona <|-- Administrador
+
+  ' Patrón State
+  EstadoViaje <|.. EstadoSolicitado
+  EstadoViaje <|.. EstadoAceptado
+  EstadoViaje <|.. EstadoEnCurso
+  EstadoViaje <|.. EstadoFinalizado
+  EstadoViaje <|.. EstadoCancelado
+
+  ' Patrón Strategy
+  EstrategiaTarifa <|.. TarifaEstudiantilFija
+  EstrategiaTarifa <|.. TarifaPorKilometro
+  EstrategiaTarifa <|.. TarifaDinamicaLluvia
+  EstrategiaTarifa <|.. TarifaNocturna
+
+  ' Interfaces Repository y Ticket
+  SistemaRepository <|.. SqliteSistemaRepository
+  IGenerableTicket <|.. Viaje
+  IGenerableTicket <|.. Pago
+
+  ' Asociaciones con multiplicidades exactas (sin redundancia gráfica)
+  Motorista "1" --> "1..*" Moto : gestiona >
+  Motorista "1" --> "1" Coordenada : posicionActual >
+  SectorCampus "1" --> "1" Coordenada : ubicadoEn >
+  Viaje "0..*" --> "1" Estudiante : solicitadoPor >
+  Viaje "0..*" --> "0..1" Motorista : atendidoPor >
+  Viaje "1" --> "1" Pago : liquidaCon >
+  Viaje "1" --> "0..2" Calificacion : evaluadoEn >
+  Viaje "0..*" --> "1" EstadoViaje : estadoActual >
+  Viaje "0..*" --> "1" EstrategiaTarifa : cotizaCon >
+
+  TucanGoFacade "1" --> "0..*" Estudiante : gestiona >
+  TucanGoFacade "1" --> "0..*" Motorista : gestiona >
+  TucanGoFacade "1" --> "0..*" Administrador : gestiona >
+  TucanGoFacade "1" --> "0..*" Viaje : administra >
+  TucanGoFacade "1" --> "0..1" SistemaRepository : persisteEn >
+  TucanGoFacade "1" --> "0..1" EventBus : publicaEn >
+}
+
+package "co.edu.uniamazonia.tucango.interfaz" {
+  class ServidorHttpTucanGo <<server.ts>> {
+    + crearServidor(facade: TucanGoFacade) : http.Server
+  }
+
+  ServidorHttpTucanGo "1" --> "1" TucanGoFacade : orquesta >
+}
+
+@enduml

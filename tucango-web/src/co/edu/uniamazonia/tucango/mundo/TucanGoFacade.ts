@@ -1109,6 +1109,9 @@ export class TucanGoFacade {
   }
 
   // --- Casos de Uso: Ciclo de Vida del Viaje (Uber/InDrive Core) ---
+  /**
+   * Crea y persiste una nueva solicitud de viaje aplicando la estrategia de tarifa seleccionada.
+   */
   public solicitarViaje(
     estudianteId: string,
     origen: string,
@@ -1119,7 +1122,7 @@ export class TucanGoFacade {
   ): Viaje {
     const estudiante = this._estudiantes.get(estudianteId);
     if (!estudiante) {
-      throw new Error(`Estudiante con ID ${estudianteId} no encontrado.`);
+      throw new ValidacionError(`Estudiante con ID ${estudianteId} no encontrado.`);
     }
     if (!Object.values(MetodoPago).includes(metodoPago)) {
       throw new ValidacionError("Método de pago inválido.");
@@ -1153,11 +1156,11 @@ export class TucanGoFacade {
   public aceptarViaje(codigoViaje: string, motoristaId: string): Viaje {
     const viaje = this._viajes.get(codigoViaje);
     if (!viaje) {
-      throw new Error(`Viaje con código ${codigoViaje} no existe.`);
+      throw new ValidacionError(`Viaje con código ${codigoViaje} no existe.`);
     }
     const motorista = this._motoristas.get(motoristaId);
     if (!motorista) {
-      throw new Error(`Motorista con ID ${motoristaId} no encontrado.`);
+      throw new ValidacionError(`Motorista con ID ${motoristaId} no encontrado.`);
     }
 
     viaje.aceptar(motorista);
@@ -1174,7 +1177,7 @@ export class TucanGoFacade {
   public iniciarViaje(codigoViaje: string, pinIngresado?: string): Viaje {
     const viaje = this._viajes.get(codigoViaje);
     if (!viaje) {
-      throw new Error(`Viaje con código ${codigoViaje} no existe.`);
+      throw new ValidacionError(`Viaje con código ${codigoViaje} no existe.`);
     }
     viaje.iniciar(pinIngresado);
     this.persistir();
@@ -1189,7 +1192,7 @@ export class TucanGoFacade {
   public finalizarViaje(codigoViaje: string): Viaje {
     const viaje = this._viajes.get(codigoViaje);
     if (!viaje) {
-      throw new Error(`Viaje con código ${codigoViaje} no existe.`);
+      throw new ValidacionError(`Viaje con código ${codigoViaje} no existe.`);
     }
     viaje.finalizar();
     this.persistir();
@@ -1206,7 +1209,7 @@ export class TucanGoFacade {
   public marcarLlegadaSegura(codigoViaje: string): Viaje {
     const viaje = this._viajes.get(codigoViaje);
     if (!viaje) {
-      throw new Error(`Viaje con código ${codigoViaje} no existe.`);
+      throw new ValidacionError(`Viaje con código ${codigoViaje} no existe.`);
     }
     viaje.confirmarLlegadaSegura();
     this.persistir();
@@ -1222,7 +1225,7 @@ export class TucanGoFacade {
   public cancelarViaje(codigoViaje: string, motivo: string): Viaje {
     const viaje = this._viajes.get(codigoViaje);
     if (!viaje) {
-      throw new Error(`Viaje con código ${codigoViaje} no existe.`);
+      throw new ValidacionError(`Viaje con código ${codigoViaje} no existe.`);
     }
     viaje.cancelar(motivo);
     this.persistir();
@@ -1243,7 +1246,7 @@ export class TucanGoFacade {
   ): Viaje {
     const viaje = this._viajes.get(codigoViaje);
     if (!viaje) {
-      throw new Error(`Viaje con código ${codigoViaje} no existe.`);
+      throw new ValidacionError(`Viaje con código ${codigoViaje} no existe.`);
     }
     viaje.agregarCalificacion(new Calificacion(puntuacion, comentario, autorId));
     this.persistir();
@@ -1255,6 +1258,52 @@ export class TucanGoFacade {
       autorId
     });
     return viaje;
+  }
+
+  /**
+   * Genera el ticket digital consolidado de un viaje y su comprobante de pago
+   * mediante el contrato polimórfico {@link IGenerableTicket}.
+   *
+   * @param codigoViaje código único del viaje.
+   * @returns objeto con el ticket del viaje y el comprobante de pago.
+   * @throws ValidacionError si el código de viaje no existe.
+   */
+  public generarTicketDigitalViaje(codigoViaje: string): {
+    codigoViaje: string;
+    ticketViaje: string;
+    ticketPago: string;
+  } {
+    const viaje = this._viajes.get(codigoViaje);
+    if (!viaje) {
+      throw new ValidacionError(`Viaje con código ${codigoViaje} no existe.`);
+    }
+    return {
+      codigoViaje: viaje.codigoViaje,
+      ticketViaje: viaje.generarTicketDigital(),
+      ticketPago: viaje.pago.generarTicketDigital()
+    };
+  }
+
+  /**
+   * Elimina un viaje del registro histórico siempre que no esté actualmente en curso.
+   *
+   * @param codigoViaje código del viaje a eliminar.
+   * @returns `true` si existía y fue eliminado; `false` si no existe.
+   * @throws ValidacionError si se intenta eliminar un viaje en estado `EN_CURSO`.
+   */
+  public eliminarViaje(codigoViaje: string): boolean {
+    const viaje = this._viajes.get(codigoViaje);
+    if (!viaje) {
+      return false;
+    }
+    if (viaje.estado.nombre === "EN_CURSO") {
+      throw new ValidacionError(`No se puede eliminar el viaje ${codigoViaje} mientras está EN_CURSO.`);
+    }
+    const eliminado = this._viajes.delete(codigoViaje);
+    if (eliminado) {
+      this.persistir();
+    }
+    return eliminado;
   }
 
   public async iniciarSesion(
@@ -1971,7 +2020,7 @@ export class TucanGoFacade {
   public cambiarDisponibilidadMotorista(motoristaId: string, disponible: boolean): Motorista {
     const motorista = this._motoristas.get(motoristaId);
     if (!motorista) {
-      throw new Error(`Motorista con ID ${motoristaId} no encontrado.`);
+      throw new ValidacionError(`Motorista con ID ${motoristaId} no encontrado.`);
     }
     const viajeActivo = this.obtenerTodosLosViajes().find(
       (v) =>
@@ -1979,7 +2028,7 @@ export class TucanGoFacade {
         (v.estado.nombre === "ACEPTADO" || v.estado.nombre === "EN_CURSO")
     );
     if (!disponible && viajeActivo) {
-      throw new Error(`No puedes desconectarte mientras atiendes el viaje ${viajeActivo.codigoViaje}.`);
+      throw new ValidacionError(`No puedes desconectarte mientras atiendes el viaje ${viajeActivo.codigoViaje}.`);
     }
     motorista.disponible = Boolean(disponible);
     this.persistir();
@@ -1998,7 +2047,7 @@ export class TucanGoFacade {
   ): Motorista {
     const motorista = this._motoristas.get(motoristaId);
     if (!motorista) {
-      throw new Error(`Motorista con ID ${motoristaId} no encontrado.`);
+      throw new ValidacionError(`Motorista con ID ${motoristaId} no encontrado.`);
     }
     const coord = new Coordenada(latitud, longitud);
     motorista.actualizarUbicacion(coord, direccionGrados);
@@ -2039,14 +2088,14 @@ export class TucanGoFacade {
   public avanzarSimulacionViaje(codigoViaje: string, incrementoProgreso: number = 25): Viaje {
     const viaje = this._viajes.get(codigoViaje);
     if (!viaje) {
-      throw new Error(`Viaje con código ${codigoViaje} no existe.`);
+      throw new ValidacionError(`Viaje con código ${codigoViaje} no existe.`);
     }
     if (!viaje.motorista) {
-      throw new Error(`El viaje ${codigoViaje} aún no tiene un motorista asignado.`);
+      throw new ValidacionError(`El viaje ${codigoViaje} aún no tiene un motorista asignado.`);
     }
     const estado = viaje.estado.nombre;
     if (estado !== "ACEPTADO" && estado !== "EN_CURSO") {
-      throw new Error(`El viaje ${codigoViaje} en estado ${estado} no admite seguimiento en ruta.`);
+      throw new ValidacionError(`El viaje ${codigoViaje} en estado ${estado} no admite seguimiento en ruta.`);
     }
 
     const sectorOrigen = this.resolverSectorPorTexto(viaje.origen, "PORVENIR");

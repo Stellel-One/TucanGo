@@ -1,0 +1,189 @@
+@startuml TucanGo_UML_v2_Definitivo
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam packageStyle rectangle
+skinparam backgroundColor #FFFFFF
+skinparam class {
+  BackgroundColor #FAFAFA
+  BorderColor #0F6B36
+  ArrowColor #1E293B
+  FontName "Segoe UI"
+}
+
+title TucanGo — Diagrama de Clases UML v2.0 (Sustentación Final · Uniamazonia)
+
+package "co.edu.uniamazonia.logica2.mundo" {
+
+  enum EstadoViaje {
+    SOLICITADO
+    ACEPTADO
+    EN_CURSO
+    FINALIZADO
+    CANCELADO
+  }
+
+  enum MetodoPago {
+    EFECTIVO
+    NEQUI
+  }
+
+  enum EstadoPago {
+    PENDIENTE
+    PAGADO_REPORTADO
+    CONFIRMADO_RECIBIDO
+  }
+
+  enum RolAdmin {
+    DESARROLLADOR
+    BIENESTAR_UNIVERSITARIO
+  }
+
+  interface IGenerableTicket {
+    + generarTicketDigital() : String
+  }
+
+  abstract class Persona {
+    - identificacion : String
+    - nombre : String
+    - telefono : String
+    - correoInstitucional : String
+    + {abstract} obtenerRolDescriptivo() : String
+    + {abstract} obtenerResumenPerfil() : String
+  }
+
+  class Estudiante {
+    - codigoEstudiantil : String
+    + solicitarViaje(origen: String, destino: String, tarifa: double) : Viaje
+    + registrarViajeSolicitado(viaje: Viaje) : boolean
+    + marcarLlegadaSegura(codigoViaje: String) : boolean
+    + eliminarViajeSolicitado(codigoViaje: String) : boolean
+    + obtenerRolDescriptivo() : String
+    + obtenerResumenPerfil() : String
+  }
+
+  class Motorista {
+    - disponible : boolean
+    + registrarMoto(moto: Moto) : boolean
+    + eliminarMoto(placa: String) : boolean
+    + seleccionarMotoActiva(placa: String) : boolean
+    + obtenerMotoActiva() : Moto
+    + verificarDocumentos() : boolean
+    + aceptarViaje(viaje: Viaje) : boolean
+    + obtenerRolDescriptivo() : String
+    + obtenerResumenPerfil() : String
+  }
+
+  class Administrador {
+    - rol : RolAdmin
+    + consultarReportesDemanda(servicioReportes: ServicioReportes, usuarios: ArrayList<Persona>) : String
+    + generarResumenAuditoria(usuarios: ArrayList<Persona>) : String
+    + obtenerRolDescriptivo() : String
+    + obtenerResumenPerfil() : String
+  }
+
+  class Moto {
+    - placa : String
+    - marca : String
+    - modelo : String
+    - cilindraje : int
+    - soatVigente : boolean
+    - numeroSoat : String
+    - activa : boolean
+    + validarSoatVigente() : boolean
+  }
+
+  class Viaje {
+    - codigoViaje : String
+    - origen : String
+    - destino : String
+    - tarifa : double
+    - estado : EstadoViaje
+    - fechaHora : String
+    + aceptarViaje() : boolean
+    + iniciarViaje() : boolean
+    + finalizarViaje() : boolean
+    + cancelarViaje() : boolean
+    + agregarCalificacion(calificacion: Calificacion) : boolean
+    + calcularPromedioCalificaciones() : double
+    + generarTicketDigital() : String
+  }
+
+  class Pago {
+    - valor : double
+    - metodo : MetodoPago
+    - estado : EstadoPago
+    - pagadoPorEstudiante : boolean
+    - confirmadoPorMotorista : boolean
+    - fechaHora : String
+    + registrarPagoEstudiante() : boolean
+    + confirmarRecepcionMotorista() : boolean
+    + generarTicketDigital() : String
+  }
+
+  class Calificacion {
+    - puntaje : double
+    - comentario : String
+    - rolEmisor : String
+    - fechaHora : String
+    + validarPuntaje(puntaje: double) : boolean
+  }
+
+  class ServicioAutenticacion {
+    - credenciales : Map<String, String>
+    + registrarse(persona: Persona, password: String) : boolean
+    + iniciarSesion(correo: String, password: String) : Persona
+    + cerrarSesion(identificacion: String) : boolean
+    + estaAutenticado(identificacion: String) : boolean
+    + buscarPorIdentificacion(identificacion: String) : Persona
+    + eliminarUsuario(identificacion: String) : boolean
+    + obtenerMotoristasDisponibles() : ArrayList<Motorista>
+    + listarPerfilesPolimorficos() : ArrayList<String>
+  }
+
+  class ServicioReportes {
+    + registrarViaje(viaje: Viaje) : boolean
+    + eliminarViaje(codigoViaje: String) : boolean
+    + buscarViajePorCodigo(codigoViaje: String) : Viaje
+    + consultarViajesPorDestino(destino: String) : ArrayList<Viaje>
+    + obtenerTopDestinosFrecuentes() : ArrayList<String>
+    + calcularPorcentajeDemandaSector(sector: String) : double
+    + calcularTotalRecaudado() : double
+    + calcularTarifaPromedio() : double
+    + calcularPromedioGeneralCalificaciones() : double
+    + generarReporteConsolidado(usuarios: ArrayList<Persona>) : String
+  }
+
+  ' Herencia (Es-Un)
+  Persona <|-- Estudiante
+  Persona <|-- Motorista
+  Persona <|-- Administrador
+
+  ' Realización de Interfaz
+  IGenerableTicket <|.. Viaje
+  IGenerableTicket <|.. Pago
+
+  ' Asociaciones con multiplicidades exactas (sin redundancia gráfica)
+  Motorista "1" --> "1..*" Moto : registra / conduce >
+  Estudiante "1" --> "0..*" Viaje : solicita >
+  Motorista "1" --> "0..*" Viaje : atiende >
+  Viaje "1" --> "0..1" Pago : liquidaCon >
+  Viaje "1" --> "0..2" Calificacion : evaluadoEn >
+  ServicioAutenticacion "1" --> "0..*" Persona : gestiona >
+  ServicioReportes "1" --> "0..*" Viaje : analiza >
+  Administrador ..> ServicioReportes : consulta >
+}
+
+package "co.edu.uniamazonia.logica2.interfaz" {
+  class InterfazTucanGo {
+    - scanner : Scanner
+    + {static} main(args: String[]) : void
+    + ejecutar() : void
+  }
+
+  InterfazTucanGo "1" --> "1" ServicioAutenticacion : autenticaCon >
+  InterfazTucanGo "1" --> "1" ServicioReportes : reportaCon >
+  InterfazTucanGo "1" --> "0..1" Persona : sesionActiva >
+}
+
+@enduml

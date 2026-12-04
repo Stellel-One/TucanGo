@@ -12,6 +12,10 @@ export interface UbicacionFrecuente {
   longitud: number;
 }
 
+/**
+ * Modela a un estudiante universitario de la Universidad de la Amazonia.
+ * Hereda de {@link Persona} y administra sus ubicaciones frecuentes con copias defensivas.
+ */
 export class Estudiante extends Persona {
   private _codigoEstudiantil: string;
   private _carrera: string;

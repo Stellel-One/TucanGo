@@ -1,4 +1,8 @@
 import { ValidacionError } from "./ErroresAuth.ts";
+/**
+ * Objeto de valor inmutable que encapsula coordenadas geográficas (latitud/longitud)
+ * y cálculos de distancia Haversine y rumbo en Florencia, Caquetá.
+ */
 export class Coordenada {
   private readonly _latitud: number;
   private readonly _longitud: number;

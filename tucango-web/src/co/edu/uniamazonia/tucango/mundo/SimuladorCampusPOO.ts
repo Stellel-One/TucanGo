@@ -35,11 +35,8 @@ export interface ResultadoSimulacionPOO {
 export function ejecutarSimulacionCampusPOO(): ResultadoSimulacionPOO {
   const bus = new EventBus();
   let eventosEmitidos = 0;
-  bus.suscribir((ev) => {
+  bus.suscribir(() => {
     eventosEmitidos += 1;
-    if (process.argv[1]?.includes("SimuladorCampusPOO")) {
-      console.log(`[EventBus] ${ev.tipo}`, ev.payload);
-    }
   });
 
   const porvenir = buscarSectorPorId("PORVENIR")!;
@@ -176,10 +173,4 @@ export function ejecutarSimulacionCampusPOO(): ResultadoSimulacionPOO {
     llegadaSegura: viaje.llegadaSeguraConfirmada,
     eventosEmitidos
   };
-}
-
-if (process.argv[1]?.includes("SimuladorCampusPOO")) {
-  const resultado = ejecutarSimulacionCampusPOO();
-  console.log("\n=== Simulación POO TucanGo Uniamazonia completada ===");
-  console.log(JSON.stringify(resultado, null, 2));
 }

@@ -2520,6 +2520,7 @@ function renderFeed(data) {
             }
           }
         }
+        botones.push(`<button type="button" class="btn-chip" data-ticket-viaje="${esc(v.codigo)}">Ticket Digital</button>`);
       }
 
       return `
@@ -3518,6 +3519,14 @@ document.addEventListener("click", async (e) => {
       state.calificandoCodigo = target.dataset.calificarViaje;
       els.calificarCodigo.textContent = target.dataset.calificarViaje;
       els.modalCalificar.classList.remove("hidden");
+    } else if (target.dataset.ticketViaje) {
+      const codigo = target.dataset.ticketViaje;
+      const res = await fetch(`/api/viajes/ticket?codigo=${encodeURIComponent(codigo)}`, {
+        credentials: "same-origin"
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "No se pudo generar el ticket digital.");
+      mostrarModalTicketDigital(data.codigoViaje, `${data.ticketViaje}\n\n${data.ticketPago}`);
     }
   } catch (err) {
     showToast(err.message, "error");
@@ -3704,6 +3713,37 @@ if (els.btnToggleTheme) {
       } catch {}
     }
   });
+}
+
+function mostrarModalTicketDigital(codigo, contenido) {
+  let backdrop = document.getElementById("modal-ticket-digital");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "modal-ticket-digital";
+    backdrop.className = "modal-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.innerHTML = `
+      <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+          <h3 id="ticket-modal-title">Ticket Digital</h3>
+          <button type="button" id="btn-cerrar-ticket" class="btn-close" aria-label="Cerrar">&times;</button>
+        </div>
+        <pre id="ticket-modal-body" class="mono-text" style="white-space:pre-wrap;font-size:11.5px;line-height:1.45;padding:12px;border-radius:12px;background:var(--surface-tint);border:1px solid var(--border);overflow-x:auto;"></pre>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener("click", (ev) => {
+      if (ev.target === backdrop || ev.target.id === "btn-cerrar-ticket") {
+        backdrop.classList.add("hidden");
+      }
+    });
+  }
+  const titleEl = backdrop.querySelector("#ticket-modal-title");
+  const bodyEl = backdrop.querySelector("#ticket-modal-body");
+  if (titleEl) titleEl.textContent = `Ticket Digital · ${codigo}`;
+  if (bodyEl) bodyEl.textContent = contenido;
+  backdrop.classList.remove("hidden");
 }
 
 // --- INIT ---

@@ -26,9 +26,18 @@ export interface EventoDominio {
 
 export type ListenerEventoDominio = (evento: EventoDominio) => void;
 
+/**
+ * Bus de eventos de dominio (Patrón Observer) libre de acoplamiento a consola o HTTP.
+ */
 export class EventBus {
   private _suscriptores: Set<ListenerEventoDominio> = new Set();
 
+  /**
+   * Suscribe un listener a los eventos del dominio.
+   *
+   * @param listener función receptora de eventos.
+   * @returns función para cancelar la suscripción.
+   */
   public suscribir(listener: ListenerEventoDominio): () => void {
     this._suscriptores.add(listener);
     return () => {
@@ -36,12 +45,17 @@ export class EventBus {
     };
   }
 
+  /**
+   * Publica un evento a todos los suscriptores protegiendo el bus ante fallos aislados.
+   *
+   * @param evento evento de dominio a difundir.
+   */
   public publicar(evento: EventoDominio): void {
     for (const listener of this._suscriptores) {
       try {
         listener(evento);
-      } catch (err) {
-        console.error("[EventBus] Error en suscriptor:", err);
+      } catch {
+        // Un fallo en un suscriptor no interrumpe la difusión al resto del dominio.
       }
     }
   }
