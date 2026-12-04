@@ -1316,13 +1316,22 @@ export function crearServidor(
 
         let rolEfectivo: "pasajero" | "motorista" | "admin" = sesion.rol;
         let idEfectivo = sesion.identificacion;
-        if (
-          sesion.rol === "admin" &&
-          (body.targetRol === "pasajero" || body.targetRol === "motorista" || body.targetRol === "admin") &&
-          body.targetId
-        ) {
-          rolEfectivo = body.targetRol;
-          idEfectivo = body.targetId;
+        if (sesion.rol === "admin") {
+          const adminActor = facade.obtenerAdministradorPorIdentificacion(sesion.identificacion);
+          const puedeGestionar = Boolean(adminActor?.puedeGestionarFlota());
+          if (
+            (body.targetRol === "pasajero" || body.targetRol === "motorista" || body.targetRol === "admin") &&
+            body.targetId
+          ) {
+            if (!puedeGestionar) {
+              sendJson(res, 403, { error: "Tu perfil auditor es de solo lectura y no puede editar otros usuarios." });
+              return;
+            }
+            rolEfectivo = body.targetRol;
+            idEfectivo = body.targetId;
+          } else if (!puedeGestionar && body.cargo !== undefined) {
+            delete body.cargo;
+          }
         }
 
         if (body.passwordActual && body.passwordNueva) {
@@ -1425,6 +1434,11 @@ export function crearServidor(
         if (pathname === "/api/motoristas") {
           const auth = requerirRol(req, res, facade, "admin");
           if (!auth) return;
+          const adminActor = facade.obtenerAdministradorPorIdentificacion(auth.identificacion);
+          if (!adminActor?.puedeGestionarFlota()) {
+            sendJson(res, 403, { error: "Tu perfil auditor institucional es de solo lectura." });
+            return;
+          }
         }
         const esRutaTucanes = pathname === "/api/tucanes/registro";
         const ip = obtenerClienteIp(req);
@@ -1680,6 +1694,13 @@ export function crearServidor(
           estudianteId?: string;
           origenId?: string;
           destinoId?: string;
+          origenNombre?: string;
+          destinoNombre?: string;
+          origenLat?: number;
+          origenLng?: number;
+          destinoLat?: number;
+          destinoLng?: number;
+          distanciaKm?: number;
           tipoTarifa?: string;
           metodoPago?: string;
         }>(req);
@@ -1694,21 +1715,66 @@ export function crearServidor(
           return;
         }
 
-        let ruta: ReturnType<typeof facade.calcularRutaEntreSectores>;
+        let origenNombre = "";
+        let destinoNombre = "";
+        let haversineKm = 0;
+
         try {
-          ruta = facade.calcularRutaEntreSectores(body.origenId, body.destinoId);
+          const rutaSectores = facade.calcularRutaEntreSectores(body.origenId, body.destinoId);
+          origenNombre = rutaSectores.origen.nombre;
+          destinoNombre = rutaSectores.destino.nombre;
+          haversineKm = rutaSectores.distanciaKm;
         } catch {
-          sendJson(res, 422, {
-            error: "El origen o el destino no pertenecen al catálogo de sectores del campus."
-          });
-          return;
+          const est = facade.obtenerEstudiantes().find((e) => e.identificacion === estudianteId);
+          const resolverPunto = (id: string, nombreBody?: string, latBody?: number, lngBody?: number) => {
+            try {
+              const s = facade.obtenerSectores().find((sec) => sec.id === id);
+              if (s) return { nombre: s.nombre, lat: s.coordenada.latitud, lng: s.coordenada.longitud };
+            } catch {}
+            const guardado = est?.ubicacionesFrecuentes.find((u) => u.id === id);
+            if (guardado) {
+              return { nombre: `${guardado.etiqueta} · ${guardado.nombre}`, lat: guardado.latitud, lng: guardado.longitud };
+            }
+            if (Number.isFinite(latBody) && Number.isFinite(lngBody)) {
+              return { nombre: (nombreBody || id).trim(), lat: Number(latBody), lng: Number(lngBody) };
+            }
+            return null;
+          };
+          const pOrig = resolverPunto(body.origenId, body.origenNombre, body.origenLat, body.origenLng);
+          const pDest = resolverPunto(body.destinoId, body.destinoNombre, body.destinoLat, body.destinoLng);
+          if (!pOrig || !pDest) {
+            sendJson(res, 422, {
+              error: "El origen o el destino no pertenecen al catálogo de sectores ni a tus lugares guardados."
+            });
+            return;
+          }
+          const rutaCoord = facade.calcularRutaEntreCoordenadas(
+            pOrig.nombre,
+            pOrig.lat,
+            pOrig.lng,
+            pDest.nombre,
+            pDest.lat,
+            pDest.lng
+          );
+          origenNombre = rutaCoord.origen.nombre;
+          destinoNombre = rutaCoord.destino.nombre;
+          haversineKm = rutaCoord.distanciaKm;
         }
+
+        const distanciaVial = Number(body.distanciaKm);
+        const maxDistanciaRazonable = Math.max(haversineKm * 2.5, haversineKm + 5);
+        const distanciaFinalKm =
+          Number.isFinite(distanciaVial) &&
+          distanciaVial >= Math.max(0.3, haversineKm * 0.9) &&
+          distanciaVial <= maxDistanciaRazonable
+            ? Number(distanciaVial.toFixed(2))
+            : haversineKm;
 
         const viaje = facade.solicitarViaje(
           estudianteId,
-          ruta.origen.nombre,
-          ruta.destino.nombre,
-          ruta.distanciaKm,
+          origenNombre,
+          destinoNombre,
+          distanciaFinalKm,
           body.tipoTarifa || "estudiantil",
           (body.metodoPago || "EFECTIVO") as any
         );

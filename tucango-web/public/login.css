@@ -196,7 +196,9 @@ body {
 
 .role-pill-btn {
   flex: 1;
-  height: 36px;
+  min-height: 44px;
+  height: auto;
+  padding: 8px 10px;
   border: none;
   border-radius: 9px;
   background: transparent;
@@ -204,6 +206,7 @@ body {
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
   transition: all 0.15s ease;
 }

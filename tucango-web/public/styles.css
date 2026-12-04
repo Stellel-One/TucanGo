@@ -1695,12 +1695,19 @@ button:disabled {
 }
 
 .btn-close {
-  width: 34px;
-  height: 34px;
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--text-primary);
   font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
@@ -1720,6 +1727,7 @@ button:disabled {
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface-tint);
+  color: var(--text-secondary);
   font-weight: 600;
   font-size: 12px;
   cursor: pointer;
@@ -1896,7 +1904,7 @@ button:disabled {
 .toast-container {
   position: fixed;
   right: 16px;
-  bottom: 76px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
   z-index: 1600;
   display: flex;
   flex-direction: column;
@@ -1904,13 +1912,13 @@ button:disabled {
 }
 
 .toast {
-  background: var(--text-primary);
+  background: #111827;
   color: #FFFFFF;
   padding: 11px 16px;
   border-radius: 12px;
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 10px 25px rgba(34, 34, 34, 0.25);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.32);
   max-width: 340px;
 }
 
@@ -4356,4 +4364,72 @@ html[data-theme="obsidian"] .tucan-campus-pin-mb {
 
 .btn-link-subtle:hover {
   background: #FEF2F2;
+}
+
+/* ==================== OBSIDIAN DARK CONTRAST HARDENING ==================== */
+html[data-theme="obsidian"] .toast {
+  background: #262B38;
+  color: #F5F7FA;
+  border: 1px solid var(--border);
+}
+
+html[data-theme="obsidian"] .toast.success {
+  background: #0F6B36;
+  color: #FFFFFF;
+}
+
+html[data-theme="obsidian"] .toast.error {
+  background: #B91C1C;
+  color: #FFFFFF;
+}
+
+html[data-theme="obsidian"] .text-canopy,
+html[data-theme="obsidian"] .btn-chip,
+html[data-theme="obsidian"] .btn-add-place,
+html[data-theme="obsidian"] .badge-campus,
+html[data-theme="obsidian"] .route-traffic-chip,
+html[data-theme="obsidian"] .tracking-stage-pill,
+html[data-theme="obsidian"] .map-engine-pill,
+html[data-theme="obsidian"] .profile-role-badge,
+html[data-theme="obsidian"] .profile-password-details summary,
+html[data-theme="obsidian"] .profile-brand-copy strong {
+  color: #34D399;
+}
+
+html[data-theme="obsidian"] .payment-option input:checked + span {
+  color: #34D399;
+  border-color: #34D399;
+  background: rgba(52, 211, 153, 0.14);
+}
+
+html[data-theme="obsidian"] .btn-rechazar-tucan,
+html[data-theme="obsidian"] .audit-doc-missing,
+html[data-theme="obsidian"] .btn-link-subtle {
+  color: #FCA5A5;
+}
+
+html[data-theme="obsidian"] .audit-docs-grid,
+html[data-theme="obsidian"] .audit-email-body,
+html[data-theme="obsidian"] .tracking-radar-stage,
+html[data-theme="obsidian"] .profile-password-details,
+html[data-theme="obsidian"] .profile-brand-card,
+html[data-theme="obsidian"] .admin-monitor-card,
+html[data-theme="obsidian"] .monitor-item-btn,
+html[data-theme="obsidian"] .monitor-kpi-tile {
+  background: #1B1E27;
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html[data-theme="obsidian"] .admin-monitor-card h3,
+html[data-theme="obsidian"] .monitor-item-btn strong,
+html[data-theme="obsidian"] .monitor-kpi-tile strong,
+html[data-theme="obsidian"] .route-gps-line {
+  color: #F5F7FA;
+}
+
+html[data-theme="obsidian"] .radar-pulse-tag {
+  background: rgba(52, 211, 153, 0.16);
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.35);
 }

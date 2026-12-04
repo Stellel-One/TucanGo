@@ -273,6 +273,12 @@ export class Viaje implements IGenerableTicket {
     if (this._calificaciones.length >= 2) {
       throw new ValidacionError("El viaje ya cuenta con las calificaciones del estudiante y del motorista.");
     }
+    const yaCalifico = this._calificaciones.some(
+      (c) => c.autorIdentificacion.toLowerCase() === calificacion.autorIdentificacion.toLowerCase()
+    );
+    if (yaCalifico) {
+      throw new ValidacionError("Este usuario ya registró una calificación para este viaje.");
+    }
     this._calificaciones.push(calificacion);
   }
 

@@ -1887,16 +1887,22 @@ export class TucanGoFacade {
   ) {
     if (dto.correoInstitucional !== undefined) {
       const email = dto.correoInstitucional.trim().toLowerCase();
-      const dominiosValidos =
-        rol === "admin"
-          ? ["@uniamazonia.edu.co", "@udla.edu.co", "@tucango.edu.co"]
-          : ["@uniamazonia.edu.co", "@udla.edu.co"];
-      if (!dominiosValidos.some((dom) => email.endsWith(dom))) {
-        throw new ValidacionError(
+      if (rol === "motorista") {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          throw new ValidacionError("El correo del Tucán debe tener un formato válido.");
+        }
+      } else {
+        const dominiosValidos =
           rol === "admin"
-            ? "El correo del administrador debe pertenecer al dominio institucional o @tucango.edu.co."
-            : "El correo debe ser institucional (@uniamazonia.edu.co o @udla.edu.co)."
-        );
+            ? ["@uniamazonia.edu.co", "@udla.edu.co", "@tucango.edu.co"]
+            : ["@uniamazonia.edu.co", "@udla.edu.co"];
+        if (!dominiosValidos.some((dom) => email.endsWith(dom))) {
+          throw new ValidacionError(
+            rol === "admin"
+              ? "El correo del administrador debe pertenecer al dominio institucional o @tucango.edu.co."
+              : "El correo debe ser institucional (@uniamazonia.edu.co o @udla.edu.co)."
+          );
+        }
       }
     }
 

@@ -74,7 +74,7 @@ describe("TucanGo Web - Dominio POO e Invariantes", () => {
     const lluvia = new TarifaDinamicaLluvia();
     const nocturna = new TarifaNocturna();
 
-    assert.equal(fija.calcular(10, 3000), 2500); // Tarifa plana campus
+    assert.equal(fija.calcular(10, 3000), 4000); // Tarifa plana campus
     assert.equal(distancia.calcular(3, 3000), 3000 + 3 * 1200); // 6600
     assert.equal(lluvia.calcular(3, 3000), Math.round(6600 * 1.4)); // 9240
     assert.equal(nocturna.calcular(3, 3000), Math.round(6600 * 1.25)); // 8250
@@ -109,7 +109,7 @@ describe("TucanGo Web - Dominio POO e Invariantes", () => {
 
     // Estado inicial: SOLICITADO
     assert.equal(viaje.estado.nombre, "SOLICITADO");
-    assert.equal(viaje.tarifa, 2500);
+    assert.equal(viaje.tarifa, 4000);
     assert.equal(viaje.pago.estado, EstadoPago.PENDIENTE);
 
     // No se puede iniciar directamente desde SOLICITADO

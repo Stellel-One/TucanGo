@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { promisify } from "node:util";
+import { ValidacionError } from "./ErroresAuth.ts";
 
 const scryptAsync = promisify(crypto.scrypt);
 
@@ -27,7 +28,7 @@ const BANNED_PASSWORDS = new Set([
   "motorista2026"
 ]);
 
-export class PasswordPolicyError extends Error {
+export class PasswordPolicyError extends ValidacionError {
   constructor(message: string) {
     super(message);
     this.name = "PasswordPolicyError";

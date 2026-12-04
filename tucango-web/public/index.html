@@ -13,7 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=6.1" />
+  <link rel="stylesheet" href="/styles.css?v=6.2" />
   <script>
     (function () {
       try {
@@ -593,28 +593,28 @@
                       <input type="radio" name="tarifa" value="estudiantil" checked />
                       <span class="strategy-body">
                         <strong>Fija Estudiantil</strong>
-                        <small class="mono-text">$2.500 COP</small>
+                        <small class="mono-text">$4.000 COP</small>
                       </span>
                     </label>
                     <label class="strategy-option">
                       <input type="radio" name="tarifa" value="distancia" />
                       <span class="strategy-body">
                         <strong>Por Kilómetro</strong>
-                        <small class="mono-text">$3.000 COP</small>
+                        <small class="mono-text">$4.200 COP</small>
                       </span>
                     </label>
                     <label class="strategy-option">
                       <input type="radio" name="tarifa" value="lluvia" />
                       <span class="strategy-body">
                         <strong>Lluvia</strong>
-                        <small class="mono-text">$3.500 COP</small>
+                        <small class="mono-text">$5.880 COP</small>
                       </span>
                     </label>
                     <label class="strategy-option">
                       <input type="radio" name="tarifa" value="nocturna" />
                       <span class="strategy-body">
                         <strong>Nocturna</strong>
-                        <small class="mono-text">$3.750 COP</small>
+                        <small class="mono-text">$5.250 COP</small>
                       </span>
                     </label>
                   </div>
@@ -643,7 +643,7 @@
                     <span class="fare-caption">Aporte estimado del trayecto</span>
                     <strong class="fare-subnote">Calculado por ruta vial en moto · Incluye PIN y SOAT</strong>
                   </div>
-                  <div class="fare-price mono-text" id="preview-tarifa-cop">$2.500 COP</div>
+                  <div class="fare-amount mono-text" id="preview-tarifa-cop">$4.000 COP</div>
                 </div>
 
                 <button type="submit" id="btn-solicitar-viaje" class="btn-didi-cta">
@@ -1125,7 +1125,7 @@
         <button type="button" class="btn-close" id="btn-cerrar-auditoria" aria-label="Cerrar modal">&times;</button>
       </div>
 
-      <div class="modal-tabs" style="margin-bottom: 14px;">
+      <div class="modal-tabs modal-tabs-3" style="margin-bottom: 14px;">
         <button type="button" class="modal-tab active" data-audit-tab="pendientes">
           Pendientes (<span id="tab-count-pendientes">0</span>)
         </button>
@@ -1154,6 +1154,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script src="/vendor/chartjs/chart.umd.min.js?v=4.4.8"></script>
-  <script src="/app.js?v=6.4"></script>
+  <script src="/app.js?v=6.5"></script>
 </body>
 </html>

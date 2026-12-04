@@ -7,10 +7,10 @@ const state = {
   routeKm: 1.15,
   routeMin: 3,
   tarifas: {
-    estudiantil: 2500,
-    distancia: 3000,
-    lluvia: 3500,
-    nocturna: 3750
+    estudiantil: 4000,
+    distancia: 4200,
+    lluvia: 5880,
+    nocturna: 5250
   },
   map: null,
   mapEngine: "google",
@@ -3438,26 +3438,47 @@ document.querySelectorAll('input[name="tarifa"]').forEach((radio) => {
 
 els.formSolicitar?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const origenText = els.selectOrigen.options[els.selectOrigen.selectedIndex]?.text || els.selectOrigen.value;
-  const destinoText = els.selectDestino.options[els.selectDestino.selectedIndex]?.text || els.selectDestino.value;
-  if (origenText === destinoText) {
+  const origenId = els.selectOrigen.value;
+  const destinoId = els.selectDestino.value;
+  const origenText = els.selectOrigen.options[els.selectOrigen.selectedIndex]?.text || origenId;
+  const destinoText = els.selectDestino.options[els.selectDestino.selectedIndex]?.text || destinoId;
+  if (origenId === destinoId || origenText === destinoText) {
     showToast("Selecciona un destino diferente al punto de origen.", "error");
     return;
   }
 
+  const btnSubmit = document.getElementById("btn-solicitar-viaje");
+  if (btnSubmit) btnSubmit.disabled = true;
+
   try {
     const tipoTarifa = document.querySelector('input[name="tarifa"]:checked')?.value || "estudiantil";
     const metodoPago = document.querySelector('input[name="metodoPago"]:checked')?.value || "EFECTIVO";
-    const res = await postJson("/api/viajes/solicitar", {
-      origenId: els.selectOrigen.value,
-      destinoId: els.selectDestino.value,
+    const origenLugar = buscarLugarPorId(origenId);
+    const destinoLugar = buscarLugarPorId(destinoId);
+    const payload = {
+      origenId,
+      destinoId,
       tipoTarifa,
-      metodoPago
-    });
+      metodoPago,
+      distanciaKm: Number.isFinite(state.routeKm) && state.routeKm > 0 ? Number(state.routeKm.toFixed(2)) : undefined
+    };
+    if (origenLugar) {
+      payload.origenNombre = origenLugar.nombre;
+      payload.origenLat = origenLugar.latitud;
+      payload.origenLng = origenLugar.longitud;
+    }
+    if (destinoLugar) {
+      payload.destinoNombre = destinoLugar.nombre;
+      payload.destinoLat = destinoLugar.latitud;
+      payload.destinoLng = destinoLugar.longitud;
+    }
+    const res = await postJson("/api/viajes/solicitar", payload);
     showToast(`Solicitud ${res.codigo} enviada · PIN ${res.pinSeguridad}`, "success");
     await cargarEstado(false);
   } catch (err) {
     showToast(err.message, "error");
+  } finally {
+    if (btnSubmit) btnSubmit.disabled = false;
   }
 });
 
@@ -3644,9 +3665,9 @@ document.addEventListener("click", async (e) => {
     }
   } else if (btnRechazar) {
     const id = btnRechazar.dataset.rechazarTucan;
-    const motivo =
-      window.prompt("Motivo del rechazo (opcional):", "SOAT vencido o foto ilegible") ||
-      "Documentación no conforme";
+    const motivoRaw = window.prompt("Motivo del rechazo (opcional):", "SOAT vencido o foto ilegible");
+    if (motivoRaw === null) return;
+    const motivo = motivoRaw.trim() || "Documentación no conforme";
     btnRechazar.disabled = true;
     try {
       const res = await postJson("/api/admin/tucanes/rechazar", { identificacion: id, motivo });
@@ -3745,6 +3766,14 @@ function mostrarModalTicketDigital(codigo, contenido) {
   if (bodyEl) bodyEl.textContent = contenido;
   backdrop.classList.remove("hidden");
 }
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Escape") return;
+  document.getElementById("modal-ticket-digital")?.classList.add("hidden");
+  els.modalCalificar?.classList.add("hidden");
+  els.modalLugarFrecuente?.classList.add("hidden");
+  els.modalAuditoriaTucanes?.classList.add("hidden");
+});
 
 // --- INIT ---
 iniciarAppAutenticada();
