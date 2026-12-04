@@ -10,10 +10,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=5.8" />
+  <link rel="stylesheet" href="/styles.css?v=6.1" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("tucango_theme") === "obsidian") {
+          document.documentElement.setAttribute("data-theme", "obsidian");
+        }
+      } catch {}
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -56,6 +65,16 @@
         <span id="role-locked-badge" class="role-locked-pill mono-text" aria-label="Rol activo autenticado">
           PASAJERO
         </span>
+
+        <button type="button" id="btn-toggle-theme" class="btn-theme-toggle" title="Cambiar entre Crystal Light y Obsidian Dark" aria-label="Cambiar tema visual">
+          <svg class="tg-icon tg-icon-md theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="tg-icon tg-icon-md theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
 
         <button type="button" id="btn-cerrar-sesion-app" class="btn-secondary" title="Cerrar sesión" aria-label="Cerrar sesión">
           <svg class="tg-icon tg-icon-md" aria-hidden="true">
@@ -328,31 +347,20 @@
             </div>
           </div>
 
-          <!-- Resumen limpio y compacto de ruta en moto / monitoreo territorial -->
-          <div class="map-floating-bottom">
-            <div class="map-route-pill-box route-hud-v2" id="map-route-summary">
-              <div class="route-hud-metrics">
-                <div class="route-hud-stat">
-                  <span class="route-dot" aria-hidden="true"></span>
-                  <strong id="overlay-dist" class="route-hud-val">-- km</strong>
-                </div>
-                <span class="route-hud-divider" aria-hidden="true"></span>
-                <div class="route-hud-stat">
-                  <strong id="overlay-eta" class="route-hud-eta">-- min</strong>
-                </div>
-                <span id="overlay-traffic-sep" class="hidden"></span>
-                <span id="overlay-traffic-badge" class="route-traffic-chip">Ruta vial</span>
-              </div>
-              <div class="route-hud-footer">
-                <p class="route-sub" id="overlay-corridor">Sede Porvenir &rarr; Sede Centro / IDEMA</p>
-                <div class="route-gps-row">
-                  <span class="route-gps-dot" aria-hidden="true"></span>
-                  <span class="route-gps-line" id="map-coords-readout">GPS inactivo</span>
-                  <button type="button" id="btn-hud-activar-gps" class="btn-hud-gps">Activar GPS</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <!-- Botón flotante compacto Crystal para activar/centrar GPS sin tapar el mapa -->
+          <button
+            type="button"
+            id="btn-hud-activar-gps"
+            class="map-gps-fab"
+            title="Activar GPS y centrar en mi ubicación"
+            aria-label="Activar GPS y centrar mapa"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+              <circle cx="12" cy="12" r="7" stroke-opacity="0.35"/>
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -1146,6 +1154,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script src="/vendor/chartjs/chart.umd.min.js?v=4.4.8"></script>
-  <script src="/app.js?v=6.3"></script>
+  <script src="/app.js?v=6.4"></script>
 </body>
 </html>

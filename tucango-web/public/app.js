@@ -58,6 +58,7 @@ const els = {
   sessionAvatarInitials: document.getElementById("session-avatar-initials"),
   sessionUserName: document.getElementById("session-user-name"),
   roleLockedBadge: document.getElementById("role-locked-badge"),
+  btnToggleTheme: document.getElementById("btn-toggle-theme"),
   btnCerrarSesionApp: document.getElementById("btn-cerrar-sesion-app"),
   adminDashboardView: document.getElementById("admin-dashboard-view"),
   btnAdminExportCsv: document.getElementById("btn-admin-export-csv"),
@@ -337,7 +338,8 @@ function aplicarLayoutPorRol() {
     els.btnAdminToggleMap.classList.toggle("hidden", !esAdmin);
   }
   if (els.btnHudActivarGps) {
-    els.btnHudActivarGps.classList.toggle("hidden", esAdmin || Boolean(state.realGps));
+    els.btnHudActivarGps.classList.toggle("hidden", esAdmin);
+    els.btnHudActivarGps.classList.toggle("is-gps-active", Boolean(state.realGps));
   }
 
   if (esAdmin && !state.adminShowMap) {
@@ -828,14 +830,6 @@ function initMap(sectores) {
     });
 
     mbMap.addControl(new glLib.NavigationControl({ visualizePitch: true }), "top-right");
-    mbMap.addControl(
-      new glLib.GeolocateControl({
-        positionOptions: { enableHighAccuracy: true },
-        trackUserLocation: true,
-        showUserHeading: true
-      }),
-      "bottom-right"
-    );
 
     mbMap.invalidateSize = () => mbMap.resize();
     mbMap.setView = ([lat, lng], zoom) => {
@@ -1130,6 +1124,9 @@ function iniciarGeolocalizacionTiempoReal(forzarCentrado = false) {
       els.coordsReadout.textContent = enFlorencia
         ? `📡 ${estadoMov}${dirTxt}${sedeCercanaTxt}`
         : `📡 ${estadoMov} · Fuera de cobertura Florencia`;
+    }
+    if (els.btnHudActivarGps) {
+      els.btnHudActivarGps.classList.add("is-gps-active");
     }
 
     if (state.data) {
@@ -1499,8 +1496,12 @@ function aplicarMetricasRutaOficial({ distanciaKm, duracionMin, traficoTexto, pe
   state.routeMin = duracionMin;
   state.lastPolilinea = polilinea;
 
-  els.overlayDist.textContent = `${state.routeKm.toFixed(2)} km`;
-  els.overlayEta.textContent = `${state.routeMin} min en moto`;
+  if (els.overlayDist) {
+    els.overlayDist.textContent = `${state.routeKm.toFixed(2)} km`;
+  }
+  if (els.overlayEta) {
+    els.overlayEta.textContent = `${state.routeMin} min en moto`;
+  }
   if (els.overlayTrafficBadge) {
     els.overlayTrafficBadge.textContent = traficoTexto;
     els.overlayTrafficBadge.classList.toggle("heavy", Boolean(pesado));
@@ -1696,10 +1697,18 @@ async function actualizarRutaDesdeSectores() {
       const key = `${origen.id}->${destino.id}`;
       state.lastRouteKey = key;
 
-      els.overlayDist.textContent = `${state.routeKm.toFixed(2)} km`;
-      els.overlayEta.textContent = `${state.routeMin} min en moto`;
-      els.overlayCorridor.textContent = `${ruta.origen.nombre} → ${ruta.destino.nombre}`;
-      els.previewRutaKm.textContent = `${state.routeKm.toFixed(2)} km · ${state.routeMin} min`;
+      if (els.overlayDist) {
+        els.overlayDist.textContent = `${state.routeKm.toFixed(2)} km`;
+      }
+      if (els.overlayEta) {
+        els.overlayEta.textContent = `${state.routeMin} min en moto`;
+      }
+      if (els.overlayCorridor) {
+        els.overlayCorridor.textContent = `${ruta.origen.nombre} → ${ruta.destino.nombre}`;
+      }
+      if (els.previewRutaKm) {
+        els.previewRutaKm.textContent = `${state.routeKm.toFixed(2)} km · ${state.routeMin} min`;
+      }
       actualizarPreviewTarifa();
       pintarRutaEnMapa(true);
       intentarRutaVial(ruta.origen, ruta.destino, key);
@@ -3677,6 +3686,23 @@ if (els.roleLockedBadge) {
     await abrirMapaAdmin();
     document.getElementById("btn-abrir-auditoria")?.click();
     showToast("Panel de administración", "info");
+  });
+}
+
+if (els.btnToggleTheme) {
+  els.btnToggleTheme.addEventListener("click", () => {
+    const isObsidian = document.documentElement.getAttribute("data-theme") === "obsidian";
+    if (isObsidian) {
+      document.documentElement.removeAttribute("data-theme");
+      try {
+        localStorage.setItem("tucango_theme", "crystal");
+      } catch {}
+    } else {
+      document.documentElement.setAttribute("data-theme", "obsidian");
+      try {
+        localStorage.setItem("tucango_theme", "obsidian");
+      } catch {}
+    }
   });
 }
 

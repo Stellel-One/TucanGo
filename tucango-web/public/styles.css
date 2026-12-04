@@ -1,10 +1,14 @@
 :root {
-  --bg-canvas: #F4F5F7;
+  --bg-canvas: #F5F6F8;
   --surface: #FFFFFF;
-  --surface-tint: #F1F4F2;
-  --border: #DCE3DF;
-  --text-primary: #1E2421;
-  --text-secondary: #53625B;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --surface-tint: #F0F2F5;
+  --border: rgba(15, 23, 42, 0.09);
+  --text-primary: #0F172A;
+  --text-secondary: #526071;
+  --text-muted: #64748B;
+  --ink: #0F172A;
+  --ink-muted: #526071;
   --canopy: #0F6B36;
   --canopy-hover: #0B5229;
   --verified-wash: #E8F4EC;
@@ -20,14 +24,16 @@
   --ochre: #C47E1A;
   --ochre-wash: #FDF3E3;
   --plate-yellow: #F7C927;
-  --shadow-whisper: 0 6px 24px -4px rgba(18, 28, 22, 0.08);
-  --shadow-float: 0 8px 24px rgba(18, 28, 22, 0.16);
-  --radius-sheet: 24px;
-  --radius-card: 16px;
-  --radius-control: 12px;
-  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Open Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --shadow-whisper: 0 6px 24px -4px rgba(15, 23, 42, 0.07);
+  --shadow-float: 0 12px 32px -6px rgba(15, 23, 42, 0.14);
+  --radius-sheet: 28px;
+  --radius-card: 18px;
+  --radius-control: 14px;
+  --radius-pill: 9999px;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 * {
@@ -44,19 +50,28 @@ body {
   line-height: 1.5;
   min-height: 100dvh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.mono-text {
+.mono-text,
+.fare-amount,
+.kpi-value,
+.monitor-kpi-tile strong,
+.admin-kpi-val {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .hidden {
   display: none !important;
 }
 
-/* TOP BAR — MOBILE-FIRST */
+/* TOP BAR — APPLE CRYSTAL GLASS */
 .topbar {
-  background: var(--surface);
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-whisper);
   position: sticky;
@@ -67,18 +82,24 @@ body {
 .topbar-inner {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 6px 10px;
+  min-height: 56px;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: nowrap;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.brand-copy {
   min-width: 0;
 }
 
@@ -86,15 +107,15 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: #FAF8F4;
+  background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: 0 2px 6px rgba(17, 42, 30, 0.08);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
   padding: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .brand-emblem:hover {
@@ -112,14 +133,16 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--canopy);
+  white-space: nowrap;
 }
 
 .badge-beta {
@@ -376,14 +399,14 @@ body {
 
 #campus-map {
   width: 100%;
-  height: 54dvh;
-  min-height: 310px;
-  transition: height 0.28s ease;
+  height: 56dvh;
+  min-height: 320px;
+  transition: height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 1;
 }
 
 .didi-stage.sheet-peek #campus-map {
-  height: 74dvh;
+  height: 76dvh;
 }
 
 .map-floating-top {
@@ -606,21 +629,21 @@ body {
   color: var(--ochre);
 }
 
-/* DIDI SHEET & SAFETY RIBBON */
+/* DIDI SHEET — APPLE CRYSTAL SURFACE */
 .sheet-column {
   min-width: 0;
   margin-top: -22px;
   position: relative;
   z-index: 700;
-  padding-bottom: 68px;
+  padding-bottom: 92px;
 }
 
 .didi-sheet {
-  border-radius: 24px 24px 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   overflow: hidden;
-  box-shadow: 0 -8px 30px rgba(18, 28, 22, 0.16);
-  background: linear-gradient(135deg, #4B8EF7 0%, #2D6FE4 100%);
-  border: 1px solid rgba(37, 99, 235, 0.25);
+  box-shadow: 0 -10px 36px rgba(15, 23, 42, 0.14);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .safety-ribbon {
@@ -643,68 +666,71 @@ body {
 
 .sheet-surface {
   background: var(--surface);
-  border-radius: 22px 22px 0 0;
-  padding: 6px 14px 18px;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  padding: 8px 16px 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .sheet-handle-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   width: 100%;
-  padding: 4px 0 2px;
+  min-height: 36px;
+  padding: 4px 0;
   background: transparent;
   border: none;
   cursor: pointer;
 }
 
 .sheet-handle {
-  width: 42px;
+  width: 44px;
   height: 4px;
   border-radius: 9999px;
-  background: #CBD5CF;
+  background: rgba(15, 23, 42, 0.18);
 }
 
 .sheet-handle-hint {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10px;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
-/* SHEET TABS (MODULAR WORKSPACE) */
+/* SHEET TABS (HIDDEN ON MOBILE TO PREVENT DOUBLE NAV; IOS SEGMENTED CONTROL ON DESKTOP) */
 .sheet-tabs-bar {
-  display: flex;
-  background: #F4EFE6;
+  display: none;
+  background: var(--surface-tint);
   border-radius: 9999px;
   padding: 4px;
   gap: 4px;
-  margin-bottom: 14px;
-  border: 1px solid #E5DFD3;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
 }
 
 .sheet-tab-btn {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 7px 6px;
+  gap: 5px;
+  padding: 8px 10px;
   border-radius: 9999px;
   border: none;
   background: transparent;
-  font-family: inherit;
-  font-size: 11.5px;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
-  color: #6C7A72;
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .sheet-tab-btn svg {
@@ -720,10 +746,15 @@ body {
   color: var(--text-primary);
 }
 
+.sheet-tab-btn:active {
+  transform: scale(0.98);
+}
+
 .sheet-tab-btn.active {
-  background: #FFFFFF;
-  color: #0F6B36;
-  box-shadow: 0 2px 8px rgba(15, 107, 54, 0.12);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
 }
 
 .ops-stack {
@@ -839,7 +870,10 @@ body {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding-bottom: 2px;
+  scroll-snap-type: x proximity;
+  padding: 2px 24px 4px 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
   scrollbar-width: none;
 }
 
@@ -849,24 +883,30 @@ body {
 
 .shortcut-pill {
   flex-shrink: 0;
+  scroll-snap-align: start;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 6px 12px;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
   border-radius: 9999px;
   border: 1px solid var(--border);
   background: var(--surface);
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--text-primary);
   cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .shortcut-pill:hover {
   border-color: var(--canopy);
   background: var(--verified-wash);
+}
+
+.shortcut-pill:active {
+  transform: scale(0.98);
 }
 
 .recent-places-list {
@@ -1092,14 +1132,15 @@ body {
 .field-group select,
 .field-group textarea {
   width: 100%;
-  min-height: 42px;
-  padding: 9px 11px;
+  min-height: 44px;
+  padding: 10px 12px;
   border-radius: var(--radius-control);
   border: 1px solid var(--border);
   background: var(--surface-tint);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 13.5px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .field-group input:focus,
@@ -1243,23 +1284,28 @@ body {
 }
 
 .btn-didi-cta {
-  min-height: 48px;
-  padding: 12px 18px;
-  border-radius: 14px;
+  min-height: 50px;
+  padding: 13px 20px;
+  border-radius: var(--radius-control);
   border: none;
-  background: linear-gradient(135deg, var(--didi-orange) 0%, #F25700 100%);
+  background: var(--didi-orange);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: 0 8px 20px -4px rgba(255, 102, 0, 0.42);
-  transition: transform 0.12s ease, filter 0.14s ease;
+  box-shadow: 0 8px 20px -6px rgba(255, 102, 0, 0.45);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
 }
 
-.btn-didi-cta:hover {
-  filter: brightness(1.03);
+.btn-didi-cta:hover:not(:disabled) {
+  background: var(--didi-orange-hover);
   transform: translateY(-1px);
+}
+
+.btn-didi-cta:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .didi-promo-grid {
@@ -1445,15 +1491,22 @@ body {
 .btn-leaf,
 .btn-danger-outline,
 .btn-chip {
-  min-height: 42px;
-  padding: 9px 14px;
+  min-height: 44px;
+  padding: 10px 16px;
   border-radius: var(--radius-control);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   border: none;
-  transition: transform 0.12s ease, background 0.14s ease;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
+}
+
+.btn-primary:active:not(:disabled),
+.btn-leaf:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
+.btn-chip:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .btn-primary {
@@ -1869,20 +1922,25 @@ button:disabled {
   background: var(--canopy);
 }
 
-/* MOBILE BOTTOM TAB BAR */
+/* MOBILE FLOATING OBSIDIAN PILL DOCK */
 .mobile-bottom-nav {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 62px;
+  left: 16px;
+  right: 16px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  height: 60px;
+  padding: 5px 6px;
   z-index: 950;
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid var(--border);
+  background: rgba(16, 19, 24, 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  box-shadow: 0 -4px 18px rgba(18, 28, 22, 0.08);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
 }
 
 .mobile-tab-btn {
@@ -1891,36 +1949,45 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   min-height: 48px;
+  padding: 4px 6px;
   border: none;
+  border-radius: 9999px;
   background: transparent;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.65);
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, color 0.16s ease;
+}
+
+.mobile-tab-btn:active {
+  transform: scale(0.96);
 }
 
 .mobile-tab-btn svg {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
 }
 
 .mobile-tab-btn.active {
-  color: var(--didi-orange);
+  background: var(--didi-orange);
+  color: #FFFFFF;
   font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 102, 0, 0.36);
 }
 
 .nav-badge-dot {
   position: absolute;
-  top: 8px;
+  top: 7px;
   right: 26%;
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background: var(--didi-orange);
-  box-shadow: 0 0 0 2px #FFFFFF;
+  background: #10B981;
+  box-shadow: 0 0 0 2px rgba(16, 19, 24, 0.92);
 }
 
 /* TELEMETRY MOBILE BASE */
@@ -2027,6 +2094,10 @@ button:disabled {
 
   .sheet-handle-btn {
     display: none;
+  }
+
+  .sheet-tabs-bar {
+    display: flex;
   }
 
   .mobile-bottom-nav {
@@ -3056,9 +3127,11 @@ button:disabled {
   background: rgba(15, 107, 54, 0.06);
   color: #0F6B36;
   border-radius: 9999px;
-  padding: 4px 10px;
+  padding: 5px 12px;
   font-size: 11.5px;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
@@ -3754,122 +3827,368 @@ button:disabled {
 }
 
 
-/* ==================== ROUTE HUD V2 (COMPACT GLASS TELEMETRY) ==================== */
-.map-route-pill-box.route-hud-v2 {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(15, 107, 54, 0.14);
-  border-radius: 16px;
-  padding: 10px 14px;
-  box-shadow: 0 10px 28px rgba(11, 31, 20, 0.14);
-  max-width: 380px;
+/* ==================== APPLE CRYSTAL & OBSIDIAN THEME SYSTEM ==================== */
+
+/* Floating compact GPS recenter button (replaces obstructive route HUD) */
+.maplibregl-ctrl-geolocate,
+.mapboxgl-ctrl-geolocate {
+  display: none !important;
 }
 
-.route-hud-metrics {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+@media (max-width: 767px) {
+  .maplibregl-ctrl-bottom-left,
+  .maplibregl-ctrl-bottom-right,
+  .mapboxgl-ctrl-bottom-left,
+  .mapboxgl-ctrl-bottom-right {
+    bottom: 26px !important;
+  }
 }
 
-.route-hud-stat {
+.map-gps-fab {
+  position: absolute;
+  right: 12px;
+  bottom: 58px;
+  z-index: 620;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: #0F172A;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
-.route-hud-val {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 14.5px;
-  font-weight: 800;
-  color: #111827;
-  letter-spacing: -0.02em;
+.map-gps-fab svg {
+  width: 20px;
+  height: 20px;
 }
 
-.route-hud-eta {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #059669;
+.map-gps-fab:hover {
+  transform: scale(1.05);
+  background: #FFFFFF;
 }
 
-.route-hud-divider {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #CBD5E1;
+.map-gps-fab:active {
+  transform: scale(0.95);
 }
 
-.route-hud-footer {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(15, 23, 42, 0.06);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.map-gps-fab.is-gps-active {
+  background: #0F6B36;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -4px rgba(15, 107, 54, 0.45);
 }
 
-.route-hud-v2 .route-sub {
-  margin: 0;
-  font-family: "Open Sans", sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  color: #475569;
-  white-space: nowrap;
+@media (min-width: 768px) {
+  .map-gps-fab {
+    right: 14px;
+    bottom: 42px;
+  }
+}
+
+/* MapLibre / Mapbox GL Apple Crystal & Obsidian controls */
+.maplibregl-ctrl-group,
+.mapboxgl-ctrl-group {
+  border-radius: 14px !important;
+  background: var(--surface-glass) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-whisper) !important;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.route-gps-row {
-  display: flex;
+.maplibregl-ctrl-group button,
+.mapboxgl-ctrl-group button {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+html[data-theme="obsidian"] .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
+html[data-theme="obsidian"] .mapboxgl-ctrl-group button .mapboxgl-ctrl-icon {
+  filter: invert(1) brightness(1.1);
+}
+
+html[data-theme="obsidian"] .maplibregl-ctrl-group button + button,
+html[data-theme="obsidian"] .mapboxgl-ctrl-group button + button {
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme="obsidian"] .maplibregl-ctrl-attrib,
+html[data-theme="obsidian"] .mapboxgl-ctrl-attrib {
+  background: rgba(15, 18, 24, 0.72) !important;
+  color: rgba(248, 250, 252, 0.75) !important;
+}
+
+html[data-theme="obsidian"] .maplibregl-ctrl-attrib a,
+html[data-theme="obsidian"] .mapboxgl-ctrl-attrib a {
+  color: rgba(248, 250, 252, 0.9) !important;
+}
+
+/* Theme toggle button in topbar */
+.btn-theme-toggle {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-}
-
-.route-gps-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #94A3B8;
-  flex-shrink: 0;
-}
-
-.route-gps-row.active .route-gps-dot {
-  background: #10B981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-}
-
-.route-hud-v2 .route-gps-line {
-  margin: 0;
-  font-family: "Open Sans", sans-serif;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #64748B;
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.btn-hud-gps {
-  border: 1px solid rgba(5, 150, 105, 0.28);
-  background: #ECFDF5;
-  color: #047857;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
+  justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.2s ease, transform 0.15s ease;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease;
 }
 
-.btn-hud-gps:hover {
-  background: #D1FAE5;
-  transform: translateY(-1px);
+.btn-theme-toggle:hover {
+  background: var(--surface-tint);
+}
+
+.btn-theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.btn-theme-toggle .theme-icon-sun {
+  display: none;
+}
+
+html[data-theme="obsidian"] .btn-theme-toggle .theme-icon-moon {
+  display: none;
+}
+
+html[data-theme="obsidian"] .btn-theme-toggle .theme-icon-sun {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .btn-theme-toggle {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+}
+
+/* Mobile topbar collision prevention */
+@media (max-width: 639px) {
+  .badge-campus {
+    display: none !important;
+  }
+  .topbar-inner {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .topbar-actions {
+    gap: 6px;
+  }
+  .role-locked-pill {
+    padding: 4px 8px;
+    font-size: 9.5px;
+  }
+  #btn-cerrar-sesion-app {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 479px) {
+  #sse-label {
+    display: none;
+  }
+  .sse-pill {
+    padding: 6px 8px;
+  }
+}
+
+/* ==================== OBSIDIAN TRANSPORT DARK THEME ==================== */
+html[data-theme="obsidian"] {
+  color-scheme: dark;
+  --bg-canvas: #0B0D11;
+  --surface: #14171F;
+  --surface-glass: rgba(20, 23, 31, 0.84);
+  --surface-tint: #1C202B;
+  --border: rgba(255, 255, 255, 0.09);
+  --text-primary: #F5F7FA;
+  --text-secondary: #9CA3AF;
+  --text-muted: #9CA3AF;
+  --ink: #F5F7FA;
+  --ink-muted: #9CA3AF;
+  --verified-wash: rgba(16, 185, 129, 0.14);
+  --verified-leaf: #34D399;
+  --didi-orange: #FF6B1A;
+  --didi-orange-hover: #FF5500;
+  --didi-orange-wash: rgba(255, 107, 26, 0.16);
+  --didi-blue-wash: rgba(59, 130, 246, 0.16);
+  --crimson-wash: rgba(239, 68, 68, 0.16);
+  --ochre-wash: rgba(245, 158, 11, 0.16);
+  --shadow-whisper: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 16px 36px -6px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="obsidian"] .brand-name,
+html[data-theme="obsidian"] .route-meta-chip,
+html[data-theme="obsidian"] .fare-amount,
+html[data-theme="obsidian"] .btn-swap,
+html[data-theme="obsidian"] .admin-eyebrow,
+html[data-theme="obsidian"] .audit-doc-hint,
+html[data-theme="obsidian"] .driver-moto-summary,
+html[data-theme="obsidian"] .driver-stage-copy {
+  color: #34D399;
+}
+
+html[data-theme="obsidian"] .badge-campus {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34D399;
+}
+
+html[data-theme="obsidian"] .role-locked-pill {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34D399;
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+html[data-theme="obsidian"] .role-locked-pill.is-driver {
+  background: rgba(255, 107, 26, 0.16);
+  color: #FF8A4C;
+  border-color: rgba(255, 107, 26, 0.35);
+}
+
+html[data-theme="obsidian"] .map-stage-card {
+  background: #0F1218;
+}
+
+html[data-theme="obsidian"] .map-gps-fab,
+html[data-theme="obsidian"] .map-circle-btn,
+html[data-theme="obsidian"] .map-promo-circle,
+html[data-theme="obsidian"] .map-gps-btn {
+  background: rgba(20, 23, 31, 0.88);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F5F7FA;
+}
+
+html[data-theme="obsidian"] .map-gps-fab.is-gps-active {
+  background: #10B981;
+  color: #052E16;
+}
+
+html[data-theme="obsidian"] .sheet-handle {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="obsidian"] .didi-search-box,
+html[data-theme="obsidian"] .clock-badge,
+html[data-theme="obsidian"] .saved-place-item,
+html[data-theme="obsidian"] .profile-stat-box,
+html[data-theme="obsidian"] .profile-moto-group,
+html[data-theme="obsidian"] .profile-password-details,
+html[data-theme="obsidian"] .profile-brand-card,
+html[data-theme="obsidian"] .menu-visual-item,
+html[data-theme="obsidian"] .sim-step-card,
+html[data-theme="obsidian"] .sim-quick-run-box,
+html[data-theme="obsidian"] .monitor-kpi-tile,
+html[data-theme="obsidian"] .monitor-item-btn,
+html[data-theme="obsidian"] .admin-table th {
+  background: var(--surface-tint);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html[data-theme="obsidian"] .didi-smart-banner,
+html[data-theme="obsidian"] .live-tracking-card,
+html[data-theme="obsidian"] .tracking-model-stage,
+html[data-theme="obsidian"] .map-rappi-banner,
+html[data-theme="obsidian"] .profile-id-card,
+html[data-theme="obsidian"] .profile-edit-form,
+html[data-theme="obsidian"] .admin-kpi-card,
+html[data-theme="obsidian"] .admin-chart-card,
+html[data-theme="obsidian"] .admin-panel-card,
+html[data-theme="obsidian"] .admin-monitor-card,
+html[data-theme="obsidian"] .admin-tab-btn,
+html[data-theme="obsidian"] .audit-tucan-card,
+html[data-theme="obsidian"] .audit-email-card,
+html[data-theme="obsidian"] .btn-mini-pill,
+html[data-theme="obsidian"] .gm-tucan-control,
+html[data-theme="obsidian"] .gm-tucan-gps-btn {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html[data-theme="obsidian"] .rappi-banner-title,
+html[data-theme="obsidian"] .admin-monitor-title,
+html[data-theme="obsidian"] .admin-monitor-card h3,
+html[data-theme="obsidian"] .monitor-kpi-tile strong,
+html[data-theme="obsidian"] .monitor-item-btn strong,
+html[data-theme="obsidian"] .admin-dash-header h1,
+html[data-theme="obsidian"] .admin-kpi-val,
+html[data-theme="obsidian"] .admin-chart-head h3,
+html[data-theme="obsidian"] .admin-panel-card h3,
+html[data-theme="obsidian"] .saved-place-meta strong,
+html[data-theme="obsidian"] .profile-stat-box strong,
+html[data-theme="obsidian"] .profile-password-details summary,
+html[data-theme="obsidian"] .menu-visual-item span,
+html[data-theme="obsidian"] .tracking-model-desc,
+html[data-theme="obsidian"] .rappi-banner-sub {
+  color: var(--text-primary);
+}
+
+html[data-theme="obsidian"] .rappi-banner-sub,
+html[data-theme="obsidian"] .tracking-model-desc,
+html[data-theme="obsidian"] .monitor-kpi-tile span,
+html[data-theme="obsidian"] .monitor-item-btn small,
+html[data-theme="obsidian"] .audit-doc figcaption {
+  color: var(--text-secondary);
+}
+
+html[data-theme="obsidian"] .rappi-progress-rail,
+html[data-theme="obsidian"] .tracking-progress-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="obsidian"] .rappi-banner-model-wrap {
+  background: radial-gradient(circle at 50% 60%, rgba(16, 185, 129, 0.24), rgba(20, 23, 31, 0.92));
+}
+
+html[data-theme="obsidian"] .strategy-option input:checked + .strategy-body {
+  background: rgba(255, 107, 26, 0.18);
+  border-color: var(--didi-orange);
+  color: #FFAD7D;
+}
+
+html[data-theme="obsidian"] .input-readonly {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--text-secondary) !important;
+}
+
+html[data-theme="obsidian"] .admin-privacy-banner {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.25);
+  color: #6EE7B7;
+}
+
+html[data-theme="obsidian"] .admin-tab-btn.active {
+  background: #10B981;
+  border-color: #10B981;
+  color: #052E16;
+}
+
+html[data-theme="obsidian"] .promo-gold {
+  background: rgba(247, 201, 39, 0.14);
+  border-color: rgba(247, 201, 39, 0.35);
+  color: #FDE68A;
+}
+
+html[data-theme="obsidian"] .tucan-campus-pin-mb {
+  background: #14171F;
+  border-color: #10B981;
 }
 
 /* ==================== ADMIN MONITORING DOCK ==================== */
